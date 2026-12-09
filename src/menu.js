@@ -81,8 +81,8 @@ export const Menu = {
     for (const [dx, key, ar] of [[-50, KEYNAME.l, '◀'], [50, KEYNAME.r, '▶']]) { button(t, cx + dx, cy + 58, 6, 13, 5, null); t.text3(key, cx + dx - (key.length > 1 ? 3 : 1), cy + 55, 7); }
     // misión
     const ob = wrap(objective(), 102), oy = 136 + Math.round((1 - k) * 50);
-    panel(t, 6, oy, 112, 40, 'oscuro'); t.rect(7, oy + 1, 110, 9, 2); t.text('임무', 11, oy + 2, 14);
-    ob.slice(0, 3).forEach((l, i) => t.text(l, 11, oy + 12 + i * 9, 7));
+    panel(t, 6, oy, 112, 42, 'oscuro'); t.rect(7, oy + 1, 110, 9, 2); t.text('임무', 11, oy + 2, 14);
+    ob.slice(0, 3).forEach((l, i) => t.text(l, 11, oy + 12 + i * 10, 7));
     // ── página ──
     const ox = Math.round((1 - k) * 220);
     const drawPage = (buf, pg) => { buf.clear(); Menu.page(buf, pg, dt); };
@@ -129,7 +129,7 @@ export const Menu = {
       if (it) {
         if (live) { t.erase(x0 + 2, dy2 + 2, 52, 52); if (S.viewKey !== 'i' + id) { S.viewKey = 'i' + id; setView(it.make, { zoom: (it.zoom || 1) * 0.72, sky: [15, 15, 9, 9] }); } const v = UI.view; if (v) { v.x = x0 + 2; v.y = dy2 + 2; v.w = 52; v.h = 52; v.spin.rotation.y += dt * 1.8; } }
         else t.rect(x0 + 2, dy2 + 2, 52, 52, 15);
-        t.text(it.name, x0 + 64, dy2, 8); wrap(it.desc, CW - 64).slice(0, 4).forEach((l, i) => t.text(l, x0 + 64, dy2 + 11 + i * 9, 1));
+        t.text(it.name, x0 + 64, dy2, 8); wrap(it.desc, CW - 64).slice(0, 4).forEach((l, i) => t.text(l, x0 + 64, dy2 + 11 + i * 10, 1));
         if (it.c) t.text('U · I · O: 배치하기', x0 + 64, dy2 + 49, 4);
       } else { t.rect(x0 + 2, dy2 + 2, 52, 52, 9); t.rect(x0 + 22, dy2 + 27, 12, 2, 4); t.text('빈 칸', x0 + 64, dy2, 4); t.text('아직 아무것도 없어.', x0 + 64, dy2 + 11, 4); if (live && S.viewKey) { S.viewKey = null; setView(null); } }
     } else if (pg === 1) {
@@ -144,7 +144,7 @@ export const Menu = {
         if (i === here && Math.floor(S.t * 3) % 2) t.arc(mx, my, r1 - 5, r1, -0.3, 0.3, 8);
       }
       t.rect(mx - 47, my + 1, 95, 1, 0);
-      for (let i = 0; i < 7; i++) { const yy = y0 + 72 + i * 9, c = i === here ? 8 : known(i) ? 1 : 9; t.textR(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][i], x0 + 14, yy, i === here ? 8 : 4); t.text(known(i) ? LAYERS[i] : '· · ·', x0 + 20, yy, c); if (i === here) t.text('◀', x0 + 24 + textW(LAYERS[i]), yy - 1, 8); }
+      for (let i = 0; i < 7; i++) { const yy = y0 + 72 + i * 10, c = i === here ? 8 : known(i) ? 1 : 9; t.textR(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][i], x0 + 14, yy, i === here ? 8 : 4); t.text(known(i) ? LAYERS[i] : '· · ·', x0 + 20, yy, c); if (i === here) t.text('◀', x0 + 24 + textW(LAYERS[i]), yy - 1, 8); }
       // plano del sitio
       const bx = x0 + 100, by = y0, bw = CW - 100, bh = 132; frame(bx + 1, by + 1, bw - 2, bh - 2); t.rect(bx + 1, by + 1, bw - 2, bh - 2, 1);
       const L = G.level; if (L) {
@@ -180,7 +180,7 @@ export const Menu = {
       if (kn && e.make && live) { t.erase(vx, vy, vw, vh); if (S.viewKey !== 'e' + e.id) { S.viewKey = 'e' + e.id; setView(e.make, { sky: [12, 12, 12, 12], zoom: 0.85 }); } const v = UI.view; if (v) { v.x = vx; v.y = vy; v.w = vw; v.h = vh; v.spin.rotation.y += dt * 1.4; } }
       else { t.rect(vx, vy, vw, vh, kn && e.make ? 12 : 1); if (!kn || !e.make) t.text('?', vx + (vw >> 1) - 6, vy + 16, 2, 3); if (live && S.viewKey) { S.viewKey = null; setView(null); } }
       t.rect(vx, vy + vh, vw, 11, 8); t.text(kn ? e.name : '· · ·', vx + 4, vy + vh + 2, 7);
-      const tx_ = wrap(kn ? e.text : '아직 만나지 못했어.', vw + 2); tx_.slice(0, 7).forEach((l, i) => t.text(l, vx - 1, vy + vh + 17 + i * 9, kn ? 1 : 4));
+      const tx_ = wrap(kn ? e.text : '아직 만나지 못했어.', vw + 2); tx_.slice(0, 7).forEach((l, i) => t.text(l, vx - 1, vy + vh + 17 + i * 10, kn ? 1 : 4));
     } else {
       // ── Ceba ──
       const vx = x0 + 2, vy = y0 + 2;
@@ -195,7 +195,7 @@ export const Menu = {
       yy = y0 + 81; t.rect(x0, yy - 5, CW, 1, 9);
       const opts = [`소리: ${audio.muted ? '끔' : '켬'}`, `카메라: ${G.opt.camAuto !== false ? '자동으로 따라옴' : '수동만'}`, `상하 시점: ${G.opt.invY ? '반전' : '기본'}`, `패드 진동: ${G.opt.rumble !== false ? '켬' : '끔'}`, S.saved > 0 ? '저장 완료!' : '게임 저장', '타이틀로 나가기'];
       if (S.saved > 0) S.saved -= dt;
-      opts.forEach((o, i) => { const sel = i === S.opt, y = yy + i * 9, ow = textW(o) + 12; if (sel) { t.rrect(x0 + 13, y - 3, ow + 2, 13, 0, 2); t.rrect(x0 + 14, y - 2, ow, 11, 8, 2); t.rect(x0 + 15, y + 8, ow - 2, 1, 2); t.spr(ICON.lagrima, x0 + 2 + Math.round(Math.sin(S.t * 6) * 1.5), y - 2); } t.text(o, x0 + 20, y, sel ? 7 : 1); });
+      opts.forEach((o, i) => { const sel = i === S.opt, y = yy + i * 10, ow = textW(o) + 12; if (sel) { t.rrect(x0 + 13, y - 3, ow + 2, 13, 0, 2); t.rrect(x0 + 14, y - 2, ow, 11, 8, 2); t.rect(x0 + 15, y + 8, ow - 2, 1, 2); t.spr(ICON.lagrima, x0 + 2 + Math.round(Math.sin(S.t * 6) * 1.5), y - 2); } t.text(o, x0 + 20, y, sel ? 7 : 1); });
     }
   },
 };
