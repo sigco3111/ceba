@@ -155,7 +155,7 @@ export class Pot extends Ent {
 }
 
 export class Sign extends Ent {
-  constructor(x, y, z, yaw, text) { super(x, y, z); this.m = A.makeSign(); this.obj = this.m.g; this.obj.rotation.y = yaw; this.text = text; this.sync(); this.label = 'LEER'; this.ir = 1.5; this.hh = 0.9; }
+  constructor(x, y, z, yaw, text) { super(x, y, z); this.m = A.makeSign(); this.obj = this.m.g; this.obj.rotation.y = yaw; this.text = text; this.sync(); this.label = '읽기'; this.ir = 1.5; this.hh = 0.9; }
   onAdd(L) { L.addSolid(boxSolid(this, 0.3, 1.3, 0.3)); }
   interact() { const s = this; run(function* () { yield* G.say(null, s.text); }); }
   hit() { this.wob = 0.5; audio.sfx('bounce', { pitch: 1.3, vol: 0.5 }); return true; }
@@ -165,7 +165,7 @@ export class Sign extends Ent {
 export class Chest extends Ent {
   constructor(x, y, z, yaw, item, o = {}) {
     super(x, y, z); this.big = !!o.big; this.m = A.makeChest({ big: this.big }); this.obj = this.m.g; this.obj.rotation.y = yaw; this.yaw = yaw; this.item = item; this.key = o.key || ('cofre_' + item + '_' + Math.round(x) + '_' + Math.round(z));
-    this.open = !!flag(this.key); this.label = 'ABRIR'; this.ir = 1.5; this.sync(); this.hh = 0.5; this.amount = o.amount;
+    this.open = !!flag(this.key); this.label = '열기'; this.ir = 1.5; this.sync(); this.hh = 0.5; this.amount = o.amount;
     if (this.open) this.m.lid.rotation.x = -1.9;
     this.hiddenT = !!o.hidden; if (this.hiddenT) { this.obj.visible = false; }
   }
@@ -227,7 +227,7 @@ export class Slab extends Ent {
     const W_ = axis === 'x' ? w : t, D_ = axis === 'x' ? t : w;
     b.box(W_, h, D_, axis === 'x' ? { f: c, b: c, l: cs, r: cs, t: cs } : { l: c, r: c, f: cs, b: cs, t: cs });
     this.m = mat(tilesTex(), { cut: true }); this.obj = b.mesh(this.m); this.sync();
-    if (this.needs) { this.label = 'ABRIR'; this.ir = 1.8; this.hh = 1; }
+    if (this.needs) { this.label = '열기'; this.ir = 1.8; this.hh = 1; }
     if (this.key && flag(this.key)) { this.isOpen = true; this.k = 1; }
   }
   get canInteract() { return !this.isOpen && !!this.needs; }
@@ -298,14 +298,14 @@ export class Block extends Ent {
 // bancal: plantarse aquí recupera capas y guarda la partida
 export class Bancal extends Ent {
   constructor(x, y, z, id, o = {}) {
-    super(x, y, z); this.id = id; this.label = 'PLANTARSE'; this.ir = 1.3; this.hh = 0.2; this.noFace = true; this.o = o;
+    super(x, y, z); this.id = id; this.label = '심기'; this.ir = 1.3; this.hh = 0.2; this.noFace = true; this.o = o;
     const g = new THREE.Group(); const f = A.makeFlag(); f.g.position.set(0.85, 0, -0.75); g.add(f.g); this.flag = f.g; this.obj = g; this.sync();
   }
   get canInteract() { return !this.o.locked || this.o.locked() === false; }
   interact(p) { if (this.o.onRoot && this.o.onRoot(this, p) === false) return; p.startRoot(this); }
   onLeave(p, full) {
     if (this.o.noSave) return;
-    G.save.spawn = { level: this.level.name, at: this.id }; G.save.layers = p.layers; G.save.crack = p.crack; writeSave(); G.toast('Partida guardada', 'bancal');
+    G.save.spawn = { level: this.level.name, at: this.id }; G.save.layers = p.layers; G.save.crack = p.crack; writeSave(); G.toast('저장됨', 'bancal');
   }
   update(dt) {
     this.t += dt; this.flag.rotation.y = Math.sin(this.t * 2) * 0.25;

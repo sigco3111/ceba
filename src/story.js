@@ -70,11 +70,11 @@ export function* chalotaTalk(n, p) {
   if (n.cryT > 0) { yield* G.say(null, 'CHALOTA_AY'); return; }
   yield* G.say(null, 'CHALOTA_1');
   if (flag('ajo')) {
-    const i = yield* G.choose('CHALOTA_Q2', ['RIEGO · 10', '5 AJOS · 12', 'NADA']);
+    const i = yield* G.choose('CHALOTA_Q2', ['물주기 · 10', '마늘 5쪽 · 12', '안 삼']);
     if (i === 2) { yield* G.say(null, 'CHALOTA_NO'); return; }
     yield* S2.buy(i === 0 ? 'riego' : 'ajos', p, 'CHALOTA'); return;
   }
-  const i = yield* G.choose('CHALOTA_Q', ['SÍ', 'NO']);
+  const i = yield* G.choose('CHALOTA_Q', ['응', '아니']);
   if (i === 1) { yield* G.say(null, 'CHALOTA_NO'); return; }
   yield* S2.buy('riego', p, 'CHALOTA');
 }
@@ -83,7 +83,7 @@ export function* nitaTalk(n, p) { n.k = (n.k || 0) + 1; yield* G.say(null, flag(
 
 // el cubo del pozo: bajar a la cisterna
 export class Cubo extends Ent {
-  constructor(x, y, z, well) { super(x, y, z); this.well = well; this.label = 'BAJAR'; this.ir = 2.5; this.noFace = true; this.hh = 0.4; }
+  constructor(x, y, z, well) { super(x, y, z); this.well = well; this.label = '내려가기'; this.ir = 2.5; this.noFace = true; this.hh = 0.4; }
   interact(p) {
     const me = this, L = this.level;
     run(function* () {
@@ -106,7 +106,7 @@ export class Cubo extends Ent {
 // la cuerda en el brocal de la cisterna: volver arriba
 export class Cuerda extends Ent {
   constructor(x, y, z) {
-    super(x, y, z); const w = A.makeWell(); w.g.children[0].visible = false; this.w = w; this.obj = w.g; this.label = 'SUBIR'; this.ir = 1.6; this.noFace = true; this.hh = 0.5; this.sync(); this.setY(0.05);
+    super(x, y, z); const w = A.makeWell(); w.g.children[0].visible = false; this.w = w; this.obj = w.g; this.label = '올라가기'; this.ir = 1.6; this.noFace = true; this.hh = 0.5; this.sync(); this.setY(0.05);
   }
   setY(y) { this.w.bucket.position.y = y; this.w.rope.position.y = y + 0.5; this.w.rope.scale.y = 14; }
   onAdd(L) { this.sol = L.addSolid({ x0: -0.42, x1: 0.42, z0: -0.42, z1: 0.42, y0: 0, y1: 0.55, ent: this, noCam: true }); }
@@ -219,7 +219,7 @@ export function bossStart(p) {
     yield* wait(0.5); b.wake(); yield* wait(1.3);
     yield* G.say('CANDELA', 'JEFE_1', { voice: 2.1 });
     b.roar(); yield* wait(0.9);
-    G.areaTitle('TAPONA', 'BABOSA DE CISTERNA'); seen('tapona');
+    G.areaTitle('타포나', '물 저장소 민달팽이'); seen('tapona');
     G.boss = b; b.shown = true; b.start(); audio.music('boss', { fade: 0.2 });
     cineOff(p, 0.9);
   });
@@ -232,7 +232,7 @@ export function afterBossProps(L, fresh = false) {
   L.add(new Salida(0, 0, -69.5)); if (fresh) L.finishExtra && L.finishExtra();
 }
 class Salida extends Ent {
-  constructor(x, y, z) { super(x, y, z); this.label = 'SUBIR'; this.ir = 1.5; this.noFace = true; this.hh = 0.6; }
+  constructor(x, y, z) { super(x, y, z); this.label = '올라가기'; this.ir = 1.5; this.noFace = true; this.hh = 0.6; }
   update(dt) { if (rnd() < 0.3) fx.one(P.sqY, this.pos.x + (rnd() - 0.5) * 1.6, this.pos.y + 0.1, this.pos.z + (rnd() - 0.5) * 1.6, { vy: 2 + rnd() * 2, g: -1, life: 1.2, size: 0.14 }); }
   interact(p) {
     run(function* () {
@@ -297,11 +297,11 @@ function* ending(L) {
   // tarjeta final
   yield* G.cam.to(0, 16, 30, 0, 2, -4, 3.5, 40);
   yield* G.fade(1, 1.2, 0);
-  let t0 = 0; UI.top = (t, dt) => { t0 += dt; const k = clamp(t0 / 1); t.textC(TXT.FIN[0], W / 2, 52, 6); if (t0 > 0.8) t.textC(TXT.FIN[1], W / 2, 68, 9, 3); if (t0 > 1.8) { t.textC(TXT.FIN[2], W / 2, 102, 13); for (let i = 0; i < 3; i++) t.arc(W / 2, 200, 100 - i * 6, 101 - i * 6, -0.9, 0.9, [9, 14, 7][i]); } if (t0 > 3 && Math.floor(t0 * 2) % 2) t.textC('Pulsa Espacio', W / 2, 150, 6); };
+  let t0 = 0; UI.top = (t, dt) => { t0 += dt; const k = clamp(t0 / 1); t.textC(TXT.FIN[0], W / 2, 52, 6); if (t0 > 0.8) t.textC(TXT.FIN[1], W / 2, 68, 9, 3); if (t0 > 1.8) { t.textC(TXT.FIN[2], W / 2, 102, 13); for (let i = 0; i < 3; i++) t.arc(W / 2, 200, 100 - i * 6, 101 - i * 6, -0.9, 0.9, [9, 14, 7][i]); } if (t0 > 3 && Math.floor(t0 * 2) % 2) t.textC('스페이스를 누르세요', W / 2, 150, 6); };
   audio.jingle('capa'); yield* wait(3);
   for (;;) { yield; if (G.input.hit('a') || G.input.hit('start')) break; }
   UI.top = null; flag('fin', 1); G.save.spawn = { level: 'villa', at: 'plaza' }; writeSave();
   G.cam.yaw = 0; cineOff(p, 0.01); p.faceOv = null;
   yield* G.fade(0, 0.8, 0);
-  G.areaTitle(L.title, 'EL POZO VUELVE A LLORAR');
+  G.areaTitle(L.title, '우물이 다시 운다');
 }

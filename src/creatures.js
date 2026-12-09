@@ -13,24 +13,24 @@ const tearsFrom = (e, h, w = 0.3) => { for (const s of [-1, 1]) fx.one(P.drop, e
 
 // ───────── vecinos ─────────
 const KIND = {
-  ajo: { make: F.makeAjo, voice: 0.55, name: 'EL CONSEJO' },
-  puerro: { make: F.makePuerro, voice: 0.75, name: 'SARGENTO PUERRO' },
-  chalota: { make: F.makeChalota, voice: 1.25, name: 'CHALOTA' },
-  pipo: { make: () => F.makeCebolleta(), voice: 1.7, name: 'PIPO' },
-  nita: { make: () => F.makeCebolleta(14), voice: 1.95, name: 'NITA' },
-  yaya: { make: () => { const m = F.makeChalota(); m.mats[0].uniforms.uSwapA.value = 14; m.mats[0].uniforms.uSwapB.value = 13; m.g.scale.setScalar(1.25); m.h *= 1.25; m.r *= 1.25; return m; }, voice: 0.85, name: 'YAYA MORADA' },
-  anelida: { make: () => Q.makeLombriz({ hat: true, len: 1.9 }), voice: 0.95, name: 'DOÑA ANÉLIDA', sway: 1 },
-  limo: { make: () => Q.makeLombriz({ scarf: true, len: 1.6, swap: [14, 15] }), voice: 0.6, name: 'TÍO LIMO', sway: 1 },
-  tubo: { make: () => Q.makeLombriz({ s: 0.62, len: 1.3 }), voice: 1.9, name: 'TUBO', sway: 1 },
-  fideo: { make: () => Q.makeLombriz({ s: 0.55, len: 1.5, swap: [14, 9], scarf: true }), voice: 2.1, name: 'FIDEO', sway: 1 },
-  lombriz: { make: () => Q.makeLombriz({ len: 1.5, swap: [14, 8] }), voice: 1.2, name: 'LOMBRIZ', sway: 1 },
-  caracol: { make: Q.makeCaracol, voice: 0.5, name: 'DON PASO', noTurn: 1 },
-  mildiu: { make: Q.makeMildiu, voice: 0.36, name: 'DON MILDIU' },
+  ajo: { make: F.makeAjo, voice: 0.55, name: '평의회' },
+  puerro: { make: F.makePuerro, voice: 0.75, name: '푸에로 하사' },
+  chalota: { make: F.makeChalota, voice: 1.25, name: '샬롯' },
+  pipo: { make: () => F.makeCebolleta(), voice: 1.7, name: '피포' },
+  nita: { make: () => F.makeCebolleta(14), voice: 1.95, name: '니타' },
+  yaya: { make: () => { const m = F.makeChalota(); m.mats[0].uniforms.uSwapA.value = 14; m.mats[0].uniforms.uSwapB.value = 13; m.g.scale.setScalar(1.25); m.h *= 1.25; m.r *= 1.25; return m; }, voice: 0.85, name: '보라 할매' },
+  anelida: { make: () => Q.makeLombriz({ hat: true, len: 1.9 }), voice: 0.95, name: '아넬리다 촌장', sway: 1 },
+  limo: { make: () => Q.makeLombriz({ scarf: true, len: 1.6, swap: [14, 15] }), voice: 0.6, name: '리모 아저씨', sway: 1 },
+  tubo: { make: () => Q.makeLombriz({ s: 0.62, len: 1.3 }), voice: 1.9, name: '통이', sway: 1 },
+  fideo: { make: () => Q.makeLombriz({ s: 0.55, len: 1.5, swap: [14, 9], scarf: true }), voice: 2.1, name: '국수', sway: 1 },
+  lombriz: { make: () => Q.makeLombriz({ len: 1.5, swap: [14, 8] }), voice: 1.2, name: '지렁이', sway: 1 },
+  caracol: { make: Q.makeCaracol, voice: 0.5, name: '돈 파소', noTurn: 1 },
+  mildiu: { make: Q.makeMildiu, voice: 0.36, name: '돈 밀디우' },
 };
 export class NPC extends Ent {
   constructor(x, y, z, yaw, kind, talk, o = {}) {
     super(x, y, z); const K = KIND[kind]; this.kind = kind; this.m = K.make(); this.obj = this.m.g; this.yaw = this.yaw0 = yaw; this.voice = K.voice; this.name = K.name;
-    this.talk = talk; this.label = 'HABLAR'; this.ir = (this.m.r || 0.5) + 1.15; this.r = this.m.r || 0.5; this.hh = this.m.h * 0.8; this.targetable = true;
+    this.talk = talk; this.label = '말하기'; this.ir = (this.m.r || 0.5) + 1.15; this.r = this.m.r || 0.5; this.hh = this.m.h * 0.8; this.targetable = true;
     this.cryT = 0; this.cryCd = 0; this.sqV = 0; this.sqY = 1; this.turns = o.turns !== false && !K.noTurn; this.sway = K.sway; this.obj.rotation.y = yaw; this.hopT = 0; this.o = o; this.sync();
   }
   onAdd(L) { const w = this.r * 1.5; L.addSolid({ x0: this.pos.x - w / 2, x1: this.pos.x + w / 2, z0: this.pos.z - w / 2, z1: this.pos.z + w / 2, y0: this.pos.y, y1: this.pos.y + this.m.h, ent: this, noClimb: true, noCam: true }); }

@@ -9,10 +9,10 @@ import { ITEMS, ECO, LAYERS, objective, makeCeba } from './text.js';
 import { Title } from './title.js';
 
 const PAGES = [
-  { name: 'ZURRÓN', layer: 'LA PIEL', c: 9, d: 4 },
-  { name: 'MAPA', layer: 'LA TÚNICA', c: 14, d: 2 },
-  { name: 'CUADERNO', layer: 'LA PULPA', c: 7, d: 13 },
-  { name: 'CEBA', layer: 'EL CORAZÓN', c: 11, d: 3 },
+  { name: '주머니', layer: '껍질', c: 9, d: 4 },
+  { name: '지도', layer: '속껍질', c: 14, d: 2 },
+  { name: '공책', layer: '과육', c: 7, d: 13 },
+  { name: '세바', layer: '심장', c: 11, d: 3 },
 ];
 const PX = 124, PY = 18, PW = 190, PH = 156;
 const bufA = new Tex(W, H), bufB = new Tex(W, H);
@@ -62,7 +62,7 @@ export const Menu = {
     t.setClip(0, 12, W, H - 12); for (let i = 0; i < 6; i++) { const r = 70 + i * 26 + Math.sin(S.t * 0.8 + i) * 3; t.ring(62, 84, r, i % 2 ? 2 : 13, 1); } t.setClip(null);
     // cabecera
     const hy = Math.round((1 - k) * -13);
-    header(t, 0, hy, W, 'CEBA · PAUSA'); const tm = Math.floor(sv.time), ts = `${String(Math.floor(tm / 60)).padStart(2, '0')}:${String(tm % 60).padStart(2, '0')}`;
+    header(t, 0, hy, W, '세바 · 일시정지'); const tm = Math.floor(sv.time), ts = `${String(Math.floor(tm / 60)).padStart(2, '0')}:${String(tm % 60).padStart(2, '0')}`;
     t.textR(ts, W - 6, hy + 2, 7); const tn = String(sv.tears).padStart(3, '0'); t.textR(tn, W - 42, hy + 2, 7); t.spr(ICON.lagrima, W - 42 - textW(tn) - 10, hy + 1);
     // ── la cebolla en corte ──
     const cx = 62 - Math.round((1 - k) * 130), cy = 68, R = [46, 35, 24, 13];
@@ -81,7 +81,7 @@ export const Menu = {
     for (const [dx, key, ar] of [[-50, KEYNAME.l, '◀'], [50, KEYNAME.r, '▶']]) { button(t, cx + dx, cy + 58, 6, 13, 5, null); t.text3(key, cx + dx - (key.length > 1 ? 3 : 1), cy + 55, 7); }
     // misión
     const ob = wrap(objective(), 102), oy = 136 + Math.round((1 - k) * 50);
-    panel(t, 6, oy, 112, 40, 'oscuro'); t.rect(7, oy + 1, 110, 9, 2); t.text('MISIÓN', 11, oy + 2, 14);
+    panel(t, 6, oy, 112, 40, 'oscuro'); t.rect(7, oy + 1, 110, 9, 2); t.text('임무', 11, oy + 2, 14);
     ob.slice(0, 3).forEach((l, i) => t.text(l, 11, oy + 12 + i * 9, 7));
     // ── página ──
     const ox = Math.round((1 - k) * 220);
@@ -107,7 +107,7 @@ export const Menu = {
     const sv = G.save, p = G.player, P = PAGES[pg], live = t !== bufA && t !== bufB, ink = pg >= 2 ? 1 : 7;
     panel(t, PX, PY, PW, PH, 'papel');
     t.rrect(PX + 1, PY + 1, PW - 2, 12, P.c, 1); t.rect(PX + 1, PY + 12, PW - 2, 1, P.d);
-    t.text(P.name, PX + 7, PY + 4, ink); t.textR(`Capa ${pg + 1} de 4`, PX + PW - 7, PY + 4, ink);
+    t.text(P.name, PX + 7, PY + 4, ink); t.textR(`${pg + 1} / 4겹`, PX + PW - 7, PY + 4, ink);
     const x0 = PX + 9, y0 = PY + 20, CW = PW - 18;
     const frame = (x, y, w, h) => { t.rrect(x - 2, y - 2, w + 4, h + 4, 4, 2); t.rect(x - 1, y - 1, w + 2, h + 2, 2); };
     if (pg === 0) {
@@ -130,13 +130,13 @@ export const Menu = {
         if (live) { t.erase(x0 + 2, dy2 + 2, 52, 52); if (S.viewKey !== 'i' + id) { S.viewKey = 'i' + id; setView(it.make, { zoom: (it.zoom || 1) * 0.72, sky: [15, 15, 9, 9] }); } const v = UI.view; if (v) { v.x = x0 + 2; v.y = dy2 + 2; v.w = 52; v.h = 52; v.spin.rotation.y += dt * 1.8; } }
         else t.rect(x0 + 2, dy2 + 2, 52, 52, 15);
         t.text(it.name, x0 + 64, dy2, 8); wrap(it.desc, CW - 64).slice(0, 4).forEach((l, i) => t.text(l, x0 + 64, dy2 + 11 + i * 9, 1));
-        if (it.c) t.text('U · I · O: asignar', x0 + 64, dy2 + 49, 4);
-      } else { t.rect(x0 + 2, dy2 + 2, 52, 52, 9); t.rect(x0 + 22, dy2 + 27, 12, 2, 4); t.text('Hueco libre', x0 + 64, dy2, 4); t.text('Aún no hay nada aquí.', x0 + 64, dy2 + 11, 4); if (live && S.viewKey) { S.viewKey = null; setView(null); } }
+        if (it.c) t.text('U · I · O: 배치하기', x0 + 64, dy2 + 49, 4);
+      } else { t.rect(x0 + 2, dy2 + 2, 52, 52, 9); t.rect(x0 + 22, dy2 + 27, 12, 2, 4); t.text('빈 칸', x0 + 64, dy2, 4); t.text('아직 아무것도 없어.', x0 + 64, dy2 + 11, 4); if (live && S.viewKey) { S.viewKey = null; setView(null); } }
     } else if (pg === 1) {
       // ── mapa: Bulbo en corte y el sitio donde estás ──
       const mx = x0 + 46, my = y0 + 62, here = { villa: 0, cisterna: 1, pulpa: 2, raicera: 2 }[G.level ? G.level.name : 'villa'] || 0;
       const known = i => i === 0 || (i === 1 && flag('cisterna')) || (i === 2 && flag('pulpa')) || (i === 3 && flag('fin2')) || (i === 6 && flag('jefe'));
-      t.text('Bulbo en corte', x0, y0, 4);
+      t.text('벌브 단면', x0, y0, 4);
       for (let i = 0; i < 7; i++) {
         const r1 = 46 - i * 6;
         t.arc(mx, my, r1 - 5, r1, -1.571, 1.571, known(i) ? [9, 14, 7, 12, 15, 10, 11][i] : (i % 2 ? 5 : 13));
@@ -180,7 +180,7 @@ export const Menu = {
       if (kn && e.make && live) { t.erase(vx, vy, vw, vh); if (S.viewKey !== 'e' + e.id) { S.viewKey = 'e' + e.id; setView(e.make, { sky: [12, 12, 12, 12], zoom: 0.85 }); } const v = UI.view; if (v) { v.x = vx; v.y = vy; v.w = vw; v.h = vh; v.spin.rotation.y += dt * 1.4; } }
       else { t.rect(vx, vy, vw, vh, kn && e.make ? 12 : 1); if (!kn || !e.make) t.text('?', vx + (vw >> 1) - 6, vy + 16, 2, 3); if (live && S.viewKey) { S.viewKey = null; setView(null); } }
       t.rect(vx, vy + vh, vw, 11, 8); t.text(kn ? e.name : '· · ·', vx + 4, vy + vh + 2, 7);
-      const tx_ = wrap(kn ? e.text : 'Todavía no os habéis cruzado.', vw + 2); tx_.slice(0, 7).forEach((l, i) => t.text(l, vx - 1, vy + vh + 17 + i * 9, kn ? 1 : 4));
+      const tx_ = wrap(kn ? e.text : '아직 만나지 못했어.', vw + 2); tx_.slice(0, 7).forEach((l, i) => t.text(l, vx - 1, vy + vh + 17 + i * 9, kn ? 1 : 4));
     } else {
       // ── Ceba ──
       const vx = x0 + 2, vy = y0 + 2;
@@ -188,12 +188,12 @@ export const Menu = {
       if (live) { t.erase(vx, vy, 68, 70); if (S.viewKey !== 'ceba') { S.viewKey = 'ceba'; setView(() => { const c = makeCeba(); c.setHoja(!!sv.items.hoja); c.setLayers(p.layers); c.handL.position.set(-0.6, 0.4, 0.1); c.handR.position.set(0.6, 0.4, 0.1); c.footL.position.set(0.2, 0, 0); c.footR.position.set(-0.2, 0, 0); c.shadow.visible = false; c.root.scale.setScalar(p.scale); return c; }, { sky: [15, 12, 12, 12], zoom: 0.8, tilt: 0.25 }); } const v = UI.view; if (v) { v.x = vx; v.y = vy; v.w = 68; v.h = 70; v.spin.rotation.y += dt * 1.2; } }
       else t.rect(vx, vy, 68, 70, 12);
       const sx = x0 + 80, sw = CW - 80; let yy = y0;
-      t.text('Ceba, la dulce', sx, yy, 8); yy += 13;
-      t.text(`Capas: ${p.layers} de ${p.maxLayers}`, sx, yy, 4); layerRow(t, sx + 1, yy + 11, p.layers, p.maxLayers, p.crack, { sp: 12 }); yy += 27; t.text('Cada capa: 2 golpes', sx, yy, 1); yy += 13;
+      t.text('세바, 달콤한 양파', sx, yy, 8); yy += 13;
+      t.text(`껍질: ${p.layers} / ${p.maxLayers}겹`, sx, yy, 4); layerRow(t, sx + 1, yy + 11, p.layers, p.maxLayers, p.crack, { sp: 12 }); yy += 27; t.text('껍질 한 겹: 2회 피격', sx, yy, 1); yy += 13;
       const cried = Object.keys(sv.flags).filter(f => f.startsWith('lloro_')).reduce((a, f) => a + sv.flags[f], 0);
-      for (const [a, b] of [['Pepitas de oro', `${sv.pepitas || 0}`], ['Vecinos llorados', cried]]) { t.text(a, sx, yy, 4); t.textR(String(b), sx + sw, yy, 1); yy += 10; }
+      for (const [a, b] of [['황금 씨앗', `${sv.pepitas || 0}`], ['울린 이웃', cried]]) { t.text(a, sx, yy, 4); t.textR(String(b), sx + sw, yy, 1); yy += 10; }
       yy = y0 + 81; t.rect(x0, yy - 5, CW, 1, 9);
-      const opts = [`Sonido: ${audio.muted ? 'no' : 'sí'}`, `Cámara: ${G.opt.camAuto !== false ? 'te sigue sola' : 'solo a mano'}`, `Mirar arriba/abajo: ${G.opt.invY ? 'invertido' : 'normal'}`, `Vibración del mando: ${G.opt.rumble !== false ? 'sí' : 'no'}`, S.saved > 0 ? '¡Guardado!' : 'Guardar partida', 'Salir al título'];
+      const opts = [`소리: ${audio.muted ? '끔' : '켬'}`, `카메라: ${G.opt.camAuto !== false ? '자동으로 따라옴' : '수동만'}`, `상하 시점: ${G.opt.invY ? '반전' : '기본'}`, `패드 진동: ${G.opt.rumble !== false ? '켬' : '끔'}`, S.saved > 0 ? '저장 완료!' : '게임 저장', '타이틀로 나가기'];
       if (S.saved > 0) S.saved -= dt;
       opts.forEach((o, i) => { const sel = i === S.opt, y = yy + i * 9, ow = textW(o) + 12; if (sel) { t.rrect(x0 + 13, y - 3, ow + 2, 13, 0, 2); t.rrect(x0 + 14, y - 2, ow, 11, 8, 2); t.rect(x0 + 15, y + 8, ow - 2, 1, 2); t.spr(ICON.lagrima, x0 + 2 + Math.round(Math.sin(S.t * 6) * 1.5), y - 2); } t.text(o, x0 + 20, y, sel ? 7 : 1); });
     }

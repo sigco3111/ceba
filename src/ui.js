@@ -102,9 +102,9 @@ function parse(s) { const out = []; let c = null, wave = false; for (const ch of
 const plain = s => s.replace(/[*_~^]/g, '');
 // parte un texto en líneas que quepan en maxW píxeles
 // con el mando táctil, las teclas que nombran los textos pasan a ser los botones de la pantalla
-const KEYS_T = [[/\*espacio\*/gi, '*A*'], [/\*j\*/gi, '*B*'], [/\*mayús\*/gi, '*Z*'], [/\*intro\*/gi, '*pausa*']];
+const KEYS_T = [[/\*스페이스\*/g, '*A*'], [/\*j\*/gi, '*B*'], [/\*시프트\*/g, '*Z*'], [/\*엔터\*/g, '*일시정지*']];
 // con un mando, los de su marca
-const padKeys = () => { const P = input.pad; return [[/\*espacio\*/gi, `*${P.a}*`], [/\*j\*/gi, `*${P.b}*`], [/\*mayús\*/gi, `*${P.z}*`], [/\*intro\*/gi, `*${P.start}*`], [/\*u · i · o\*/gi, `*${P.c1} · ${P.c2} · ${P.c3}*`], [/\*u\*/gi, `*${P.c1}*`], [/\*i\*/gi, `*${P.c2}*`], [/\*o\*/gi, `*${P.c3}*`]]; };
+const padKeys = () => { const P = input.pad; return [[/\*스페이스\*/g, `*${P.a}*`], [/\*j\*/gi, `*${P.b}*`], [/\*시프트\*/g, `*${P.z}*`], [/\*엔터\*/g, `*${P.start}*`], [/\*u · i · o\*/gi, `*${P.c1} · ${P.c2} · ${P.c3}*`], [/\*u\*/gi, `*${P.c1}*`], [/\*i\*/gi, `*${P.c2}*`], [/\*o\*/gi, `*${P.c3}*`]]; };
 export const touchKeys = s => input.touch ? KEYS_T.reduce((a, [r, b]) => a.replace(r, b), s) : input.usedPad ? padKeys().reduce((a, [r, b]) => a.replace(r, b), s) : s;
 // clave de texto según el aparato: X_T para el táctil, X_P para el mando
 export const devTxt = key => (input.touch && TXT[key + '_T']) || (!input.touch && input.usedPad && TXT[key + '_P']) || null;
@@ -127,8 +127,8 @@ const S = {
 };
 export const UI = {
   S,
-  onCrack() { S.crackT = 0.6; S.hurtT = 0.35; S.pop = { text: 'Capa agrietada', t: 0, c: 9 }; G.hintOnce('grieta', 'H_GRIETA'); },
-  onLayer(from, to, voluntary) { S.layerFx.push({ t: 0, i: from }); if (to > 0) { S.pop = { text: '-1 capa', t: 0, c: 8 }; S.sizeT = 3.2; if (!voluntary) G.hintOnce('capa', 'H_CAPA'); } },
+  onCrack() { S.crackT = 0.6; S.hurtT = 0.35; S.pop = { text: '껍질에 금이 갔어', t: 0, c: 9 }; G.hintOnce('grieta', 'H_GRIETA'); },
+  onLayer(from, to, voluntary) { S.layerFx.push({ t: 0, i: from }); if (to > 0) { S.pop = { text: '껍질 -1', t: 0, c: 8 }; S.sizeT = 3.2; if (!voluntary) G.hintOnce('capa', 'H_CAPA'); } },
   onHurt() { S.hurtT = 0.5; },
   onHeal(up) { S.healT = 0.5; if (up) { S.pop = { text: '+1 capa', t: 0, c: 3 }; S.sizeT = 2.4; } },
   onTears() { S.tearBump = 0.25; },
@@ -327,7 +327,7 @@ export function drawUI(dt) {
     let ex = tx + tw + 4;
     if (sv.pepitas > 0 || flag('pepita')) { const s2 = String(sv.pepitas || 0), w2 = textW(s2) + 16; t.rrect(ex - 1, ty - 1, w2 + 2, 13, 0, 2); t.rrect(ex, ty, w2, 11, 1, 2); t.rect(ex + 2, ty + 1, w2 - 4, 1, 13); t.spr(ICON.pepita, ex + 2, ty + 2); t.text(s2, ex + 13, ty + 3, 10); ex += w2 + 4; }
     // tamaño: qué puede hacer Ceba con las capas que lleva
-    if (S.sizeT > 0) { S.sizeT -= dt; const lb = p.layers <= 1 ? 'Pequeña: cabes por las ratoneras' : p.layers >= 3 ? 'Entera: mueves bloques' : 'Mediana'; const k = clamp(S.sizeT / 0.25) * clamp((3.2 - S.sizeT) / 0.15 + 0.2); if (k > 0.3) { const w3 = textW(lb) + 10; t.rrect(tx - 1, ty + 14, w3 + 2, 12, 0, 2); t.rrect(tx, ty + 15, w3, 10, p.layers <= 1 ? 2 : 4, 1); t.text(lb, tx + 5, ty + 17, 7); } }
+    if (S.sizeT > 0) { S.sizeT -= dt; const lb = p.layers <= 1 ? '작음: 쥐구멍 통과 가능' : p.layers >= 3 ? '온전함: 블록을 밀 수 있음' : '중간'; const k = clamp(S.sizeT / 0.25) * clamp((3.2 - S.sizeT) / 0.15 + 0.2); if (k > 0.3) { const w3 = textW(lb) + 10; t.rrect(tx - 1, ty + 14, w3 + 2, 12, 0, 2); t.rrect(tx, ty + 15, w3, 10, p.layers <= 1 ? 2 : 4, 1); t.text(lb, tx + 5, ty + 17, 7); } }
     // ── botones: B, A y los tres C, cada uno con su tecla debajo ──
     const pressed = b => input.down[b] && G.lock <= 0;
     const bx = 226, by = 18 + hy;
@@ -396,7 +396,7 @@ export function drawUI(dt) {
   if (S.itemTag) {
     const g = S.itemTag; g.t += dt; if (g.out) g.out += dt;
     const out = g.out ? clamp(g.out / 0.25) : 0, y = 22 - Math.round(out * 40);
-    const k0 = ease.back(clamp(g.t / 0.3)); if (k0 > 0.05 && out < 1) { const lb = 'Objeto nuevo', lw = Math.round((textW(lb) + 12) * clamp(k0)); t.rect((W - lw) >> 1, y - 1, lw, 12, 0); t.rect(((W - lw) >> 1) + 1, y, lw - 2, 10, 8); t.setClip((W - lw) >> 1, y, lw, 10); t.textC(lb, W / 2, y + 2, 7); t.setClip(null); }
+    const k0 = ease.back(clamp(g.t / 0.3)); if (k0 > 0.05 && out < 1) { const lb = '새 아이템', lw = Math.round((textW(lb) + 12) * clamp(k0)); t.rect((W - lw) >> 1, y - 1, lw, 12, 0); t.rect(((W - lw) >> 1) + 1, y, lw - 2, 10, 8); t.setClip((W - lw) >> 1, y, lw, 10); t.textC(lb, W / 2, y + 2, 7); t.setClip(null); }
     const nw = textW(g.name, 2); let X = (W - nw) >> 1, i = 0;
     for (const ch of g.name) { const k = clamp((g.t - 0.2 - i * 0.045) / 0.22); if (k > 0 && out < 1) { const dy = Math.round((1 - ease.back(k)) * 10); t.text(ch, X + 1, y + 17 + dy, 0, 2); t.textO(ch, X, y + 14 + dy, 7, 0, 2); } X += (glyph2(ch).w + 1) * 2; i++; }
   }
@@ -439,7 +439,7 @@ const SK = { k: 0 };
 function skipBadge(t, sk, dt) {
   const want = sk.show > 0 || sk.hold > 0 ? 1 : 0;
   SK.k = clamp(SK.k + (want ? 1 : -1) * dt * 5); if (SK.k <= 0) return;
-  const key = input.touch ? null : input.usedPad ? input.pad.start : 'Intro', lb1 = key ? 'Mantén ' : 'Mantén aquí', lb2 = ' para saltar';
+  const key = input.touch ? null : input.usedPad ? input.pad.start : '엔터', lb1 = key ? '' : '여기를', lb2 = ' 길게 누르면 건너뜀';
   const tw = textW(lb1) + (key ? textW(key) + 8 : 0) + textW(lb2), wd = tw + 30, hh = 17;
   const x = W - 4 - Math.round(wd * ease.out3(SK.k)) + Math.round((1 - SK.k) * 6), y = 3;
   const hk = clamp(sk.hold / 0.85); S.skipRect = SK.k > 0.6 ? { x, y, w: wd, h: hh } : null;

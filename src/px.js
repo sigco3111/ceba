@@ -118,7 +118,14 @@ for (const k in ACC2) {
   F[k] = { top: low ? 1 : 0, w, rows };
 }
 export const LINE = 10;
-export const glyph2 = ch => F[ch] || F['?'];
+// ─── 한글 글리프 (Galmuri 7, OFL) ───
+import { KGLYPH } from './kfont.js';
+const K = {};
+for (const ch in KGLYPH) {
+  const g = KGLYPH[ch];
+  K[ch] = { top: 1, w: g.w, rows: g.rows.map(h => { const v = parseInt(h, 16), r = []; for (let i = g.w - 1; i >= 0; i--) r.push(!!(v & (1 << i))); return r; }) };
+}
+export const glyph2 = ch => F[ch] || K[ch] || F['?'];
 export const textW = (s, sc = 1) => { let w = 0; for (const ch of String(s)) w += (glyph2(ch).w + 1) * sc; return Math.max(0, w - sc); };
 // ancho con la fuente diminuta de 3×5
 export const textW3 = s => Math.max(0, String(s).length * 4 - 1);

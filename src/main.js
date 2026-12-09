@@ -69,9 +69,9 @@ function detectAction() {
   }
   G.actionEnt = best;
   if (G.lock > 0) G.action = '';
-  else if (best) G.action = best.label || 'USAR';
-  else if (p.state === 'root') G.action = 'SALIR';
-  else if (p.state === 'free' && p.onGround && Math.hypot(p.vel.x, p.vel.z) > 1.2) G.action = 'RODAR';
+  else if (best) G.action = best.label || '쓰기';
+  else if (p.state === 'root') G.action = '나가기';
+  else if (p.state === 'free' && p.onGround && Math.hypot(p.vel.x, p.vel.z) > 1.2) G.action = '구르기';
   else G.action = '';
 }
 
@@ -82,7 +82,7 @@ G.onDeath = () => run(function* () {
   let t0 = 0, fill = 0; const max = G.save.maxLayers;
   UI.top = (t, dt) => {
     t0 += dt; onionGauge(t, W / 2, 58, Math.floor(fill), max, { core: 5, th: max > 4 ? 4 : 5 }); layerRow(t, Math.round(W / 2 - max * 6.5), 92, Math.floor(fill), max, false);
-    t.textC(TXT.MUERTE, W / 2, 114, 7); if (t0 > 1.4 && fill === 0) { t.textC('Te quedaste sin capas. Vuelves al último bancal.', W / 2, 128, 6); if (Math.floor(t0 * 2) % 2) t.textC(input.touch ? 'Toca para volver a brotar' : input.usedPad ? `${input.pad.a}: volver a brotar` : 'Espacio: volver a brotar', W / 2, 144, 13); }
+    t.textC(TXT.MUERTE, W / 2, 114, 7); if (t0 > 1.4 && fill === 0) { t.textC('껍질이 다 떨어졌다. 마지막 텃밭에서 다시 시작한다.', W / 2, 128, 6); if (Math.floor(t0 * 2) % 2) t.textC(input.touch ? '터치해서 다시 싹트기' : input.usedPad ? `${input.pad.a}: 다시 싹트기` : '스페이스: 다시 싹트기', W / 2, 144, 13); }
   };
   audio.jingle('gameover'); yield* wait(1.4);
   for (;;) { yield; if (input.hit('a') || input.hit('start')) break; }

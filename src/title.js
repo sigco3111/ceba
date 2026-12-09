@@ -155,12 +155,12 @@ function build() {
   for (let i = 0; i < 8; i++) { const tr = A.makeTear(false); tr.sh.visible = false; tr.g.scale.setScalar(1.3 + (i % 3) * 0.35); scene.add(tr.g); tears.push({ g: tr.g, a: i * 0.83 + 0.4, r: 4.5 + (i * 5 % 4) * 0.75, y: -2.2 + i * 0.75, s: 0.1 + (i % 4) * 0.035 }); }
 }
 
-const LVNAME = { villa: 'Villa Ristra', cisterna: 'La Cisterna', pulpa: 'El Raigal', raicera: 'La Raicera' };
+const LVNAME = { villa: '리스트라 마을', cisterna: '물 저장소', pulpa: '라이갈', raicera: '뿌리 굴' };
 const CX = 92, LX = 8, LY = -7, RIB_Y = 80, MENU_Y = 103;
 const S = { kp: 0, t: 0, sel: 0, opts: [], phase: 'in', card: null, zoom: 0, out: 0, mt: 0, hits: [], sub: null, st: 0, yes: 0, save: null, blink: 0, drip: 0, lastK: -1 };
 const T_READY = 1.85;
-const KEYS = [['WASD', 'Mover'], ['Espacio', 'Acción · rodar'], ['J', 'La Hoja'], ['Mayús', 'Fijar objetivo'], ['U · I · O', 'Objetos'], ['Flechas o ratón', 'Cámara'], ['R · C', 'Zoom · a la espalda'], ['Intro', 'Pausa']];
-const KEYS_T = [['Palanca izquierda', 'Mover'], ['A', 'Acción · rodar'], ['B', 'La Hoja'], ['Z', 'Fijar objetivo'], ['U · I · O', 'Objetos'], ['Arrastrar a la derecha', 'Cámara'], ['Lupa', 'Zoom'], ['Dos toques', 'A la espalda']];
+const KEYS = [['WASD', '이동'], ['스페이스', '액션 · 구르기'], ['J', '잎'], ['시프트', '조준 고정'], ['U · I · O', '아이템'], ['방향키 또는 마우스', '카메라'], ['R · C', '줌 · 뒤에서 보기'], ['엔터', '일시정지']];
+const KEYS_T = [['왼쪽 스틱', '이동'], ['A', '액션 · 구르기'], ['B', '잎'], ['Z', '조준 고정'], ['U · I · O', '아이템'], ['오른쪽 드래그', '카메라'], ['돋보기', '줌'], ['두 번 탭', '뒤에서 보기']];
 const fmtTime = s => { const m = Math.floor(s / 60); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min` : `${String(m).padStart(2, '0')}:${String(Math.floor(s) % 60).padStart(2, '0')}`; };
 
 export const Title = {
@@ -169,7 +169,7 @@ export const Title = {
     build(); const sv = loadSave(); S.save = sv;
     S.t = 0; S.phase = 'in'; S.out = 0; S.mt = 0; S.sub = null; S.zoom = 0; S.card = null; S.lastK = -1; S.drip = 0; S.dive = 0; S.flashT = 0; S.flashK = 0; S.pulse = 0;
     ceba.root.visible = true; ceba.root.position.copy(seat0.p); ceba.root.quaternion.copy(seat0.q); ceba.root.scale.setScalar(1); ceba.tilt.rotation.set(0, 0, 0);
-    S.opts = sv ? ['Continuar', 'Partida nueva', 'Controles'] : ['Partida nueva', 'Controles']; S.sel = 0;
+    S.opts = sv ? ['이어하기', '새 게임', '조작법'] : ['새 게임', '조작법']; S.sel = 0;
     // Ceba sale como va en la partida guardada
     ceba.setHoja(!!(sv && sv.flags && sv.flags.hoja)); ceba.setLayers(sv ? clamp(sv.layers || 3, 1, 3) : 3); ceba.setFace('normal');
     U.uDark.value = 0; U.uFogR.value.set(900, 999); U.uAmb.value = 0.56; U.uPL.value.forEach(p => { p.w = 0; });
@@ -244,8 +244,8 @@ export const Title = {
   },
   pick() {
     const o = S.opts[S.sel]; audio.init();
-    if (o === 'Controles') { audio.sfx('select'); S.sub = 'keys'; S.st = 0; S.kp = input.usedPad ? 1 : 0; }
-    else if (o === 'Continuar') Title.start(true);
+    if (o === '조작법') { audio.sfx('select'); S.sub = 'keys'; S.st = 0; S.kp = input.usedPad ? 1 : 0; }
+    else if (o === '이어하기') Title.start(true);
     else if (S.save) { audio.sfx('select'); S.sub = 'new'; S.st = 0; S.yes = 0; }
     else Title.start(false);
   },
@@ -278,7 +278,7 @@ export const Title = {
     // ── la cinta del subtítulo ──
     const rk = ease.out3(clamp((T0 - 1.25) / 0.45)) * (1 - ease.in(clamp(out * 2.2 - 0.5)));
     if (rk > 0) {
-      const sub = 'El mundo de siete capas', fw = textW(sub) + 22, w = Math.round(fw * rk), x = CX - (w >> 1), y = RIB_Y;
+      const sub = '일곱 겹의 세계', fw = textW(sub) + 22, w = Math.round(fw * rk), x = CX - (w >> 1), y = RIB_Y;
       if (w > 12) {
         // colas en cola de golondrina, por detrás y un poco más abajo
         for (const sd of [-1, 1]) for (let j = -1; j <= 11; j++) { const n = j < 0 || j > 10 ? 9 : 9 - Math.max(0, 4 - Math.abs(j - 5)), x0 = sd < 0 ? x - 8 + (9 - n) : x + w - 1; t.rect(x0 - (sd < 0 ? 1 : 0), y + 3 + j, n + 1, 1, 0); if (j >= 0 && j <= 10) t.rect(x0 + (sd < 0 ? 0 : 0), y + 3 + j, n - (sd < 0 ? 0 : 0), 1, j > 8 ? 0 : 2); }
@@ -295,7 +295,7 @@ export const Title = {
     S.hits = [];
     // ── «pulsa para empezar» ──
     if (S.phase === 'press' || (S.phase === 'in' && T0 > 1.7)) {
-      const msg = input.touch ? 'Toca para empezar' : input.usedPad ? `Pulsa ${input.pad.a}` : 'Pulsa Espacio', y = 122 + Math.round(Math.sin(T0 * 2.4) * 1.5), w = textW(msg);
+      const msg = input.touch ? '터치해서 시작' : input.usedPad ? `${input.pad.a}를 누르세요` : '스페이스를 누르세요', y = 122 + Math.round(Math.sin(T0 * 2.4) * 1.5), w = textW(msg);
       if (Math.floor(T0 * 1.5) % 4 !== 3) { t.textO(msg, CX - (w >> 1), y, 7, 0); t.spr(ICON.lagrima, CX - (w >> 1) - 13, y - 1); t.spr(ICON.lagrima, CX + (w >> 1) + 6, y - 1); }
     }
     // ── el menú ──
@@ -309,32 +309,32 @@ export const Title = {
         if (!S.sub) S.hits.push({ x: x - 12, y: y - 2, w: w + 24, h: 17, i });
       });
       // qué hay en la partida guardada
-      if (S.save && S.opts[S.sel] === 'Continuar' && !go && S.mt > 0.4) {
-        const sv = S.save, info = `${LVNAME[sv.spawn && sv.spawn.level] || 'Bulbo'} · ${fmtTime(sv.time || 0)}`, y = MENU_Y + S.opts.length * 17 + 3;
+      if (S.save && S.opts[S.sel] === '이어하기' && !go && S.mt > 0.4) {
+        const sv = S.save, info = `${LVNAME[sv.spawn && sv.spawn.level] || '벌브'} · ${fmtTime(sv.time || 0)}`, y = MENU_Y + S.opts.length * 17 + 3;
         t.textO(info, CX - (textW(info) >> 1), y, 15, 0);
       }
     }
     // ── pie ──
-    if (T0 > 2 && !go && S.phase !== 'menu') { const f = 'Capítulos I y II'; t.textS(f, 8, H - 12, 13, 0); }
+    if (T0 > 2 && !go && S.phase !== 'menu') { const f = '챕터 I · II'; t.textS(f, 8, H - 12, 13, 0); }
     if (S.sub === 'keys') Title.drawKeys(t); else if (S.sub === 'new') Title.drawConfirm(t);
   },
   drawKeys(t) {
     // tres hojas: táctil (sola), teclado y mando; con ◀ ▶ se pasa de una a otra
     const pg = input.touch ? 2 : S.kp, P = input.hasPad ? input.pad : PADS.otro;
-    const rows = pg === 2 ? KEYS_T : pg === 0 ? KEYS : [['Palanca izquierda o cruceta', 'Mover'], [P.a, 'Acción · rodar'], [P.b, 'La Hoja'], [P.z, 'Fijar objetivo'], [`${P.c1} · ${P.c2} · ${P.c3}`, 'Objetos'], ['Palanca derecha', 'Cámara'], [`${P.l} · ${P.r}`, 'Girar la cámara'], ['Pulsar las palancas', 'Zoom · a la espalda'], [P.start, 'Pausa']];
+    const rows = pg === 2 ? KEYS_T : pg === 0 ? KEYS : [['왼쪽 스틱 또는 십자키', '이동'], [P.a, '액션 · 구르기'], [P.b, '잎'], [P.z, '조준 고정'], [`${P.c1} · ${P.c2} · ${P.c3}`, '아이템'], ['오른쪽 스틱', '카메라'], [`${P.l} · ${P.r}`, '카메라 회전'], ['스틱 누르기', '줌 · 뒤에서 보기'], [P.start, '일시정지']];
     const w = 232, h = 34 + rows.length * 12 + (pg === 1 ? 10 : 0), x = (W - w) >> 1, y = Math.round((H - h) / 2 + (1 - ease.back(clamp(S.st / 0.25))) * 14), mid = x + (pg === 0 ? 100 : 136);
-    panel(t, x, y, w, h, 'papel'); header(t, x + 1, y + 1, w - 2, 'Controles');
-    if (pg < 2) { const lb = pg ? (input.hasPad ? P.name : 'Mando') : 'Teclado y ratón', lw = textW(lb), rx = x + w - 12; t.text('▶', rx - 4, y + 3, 10); t.text(lb, rx - 9 - lw, y + 3, 7); t.text('◀', rx - 16 - lw, y + 3, 10); }
+    panel(t, x, y, w, h, 'papel'); header(t, x + 1, y + 1, w - 2, '조작법');
+    if (pg < 2) { const lb = pg ? (input.hasPad ? P.name : '패드') : '키보드와 마우스', lw = textW(lb), rx = x + w - 12; t.text('▶', rx - 4, y + 3, 10); t.text(lb, rx - 9 - lw, y + 3, 7); t.text('◀', rx - 16 - lw, y + 3, 10); }
     rows.forEach(([k, a], i) => { const yy = y + 19 + i * 12; if (i % 2) t.rect(x + 3, yy - 3, w - 6, 12, 7); t.textR(k, mid - 6, yy, 8); t.rect(mid, yy + 2, 2, 2, 9); t.text(a, mid + 8, yy, 1); });
-    if (pg === 1) t.textC(input.hasPad ? 'Listo: se usa el último mando que toques.' : 'Conecta un mando y pulsa un botón.', W / 2, y + h - 24, input.hasPad ? 3 : 2);
-    t.textC(input.touch ? 'Toca para volver' : input.usedPad ? `${P.a}: volver` : 'Espacio: volver', W / 2, y + h - 12, 4);
+    if (pg === 1) t.textC(input.hasPad ? '준비됨: 마지막으로 조작한 패드를 씁니다.' : '패드를 연결하고 버튼을 눌러 보세요.', W / 2, y + h - 24, input.hasPad ? 3 : 2);
+    t.textC(input.touch ? '터치해서 돌아가기' : input.usedPad ? `${P.a}: 돌아가기` : '스페이스: 돌아가기', W / 2, y + h - 12, 4);
   },
   drawConfirm(t) {
     const w = 196, h = 62, x = (W - w) >> 1, y = Math.round((H - h) / 2 + (1 - ease.back(clamp(S.st / 0.25))) * 14);
-    panel(t, x, y, w, h, 'papel'); header(t, x + 1, y + 1, w - 2, '¿Empezar de cero?');
-    t.textC('La partida guardada se perderá.', W / 2, y + 19, 1);
+    panel(t, x, y, w, h, 'papel'); header(t, x + 1, y + 1, w - 2, '처음부터 시작할까?');
+    t.textC('저장된 게임이 지워져.', W / 2, y + 19, 1);
     S.hits = [];
-    ['No, volver', 'Sí, empezar'].forEach((o, i) => { const bw = 80, bx = x + 12 + i * (bw + 12), by = y + 36, sel = S.yes === i; t.rrect(bx - 1, by - 1, bw + 2, 17, 0, 2); t.rrect(bx, by + 1, bw, 14, sel ? 2 : 4, 2); t.rrect(bx, by, bw, 13, sel ? 8 : 15, 2); t.textC(o, bx + bw / 2, by + 4, sel ? 7 : 4); S.hits.push({ x: bx, y: by, w: bw, h: 15, i }); });
+    ['아니, 돌아가기', '응, 시작'].forEach((o, i) => { const bw = 80, bx = x + 12 + i * (bw + 12), by = y + 36, sel = S.yes === i; t.rrect(bx - 1, by - 1, bw + 2, 17, 0, 2); t.rrect(bx, by + 1, bw, 14, sel ? 2 : 4, 2); t.rrect(bx, by, bw, 13, sel ? 8 : 15, 2); t.textC(o, bx + bw / 2, by + 4, sel ? 7 : 4); S.hits.push({ x: bx, y: by, w: bw, h: 15, i }); });
   },
   // ── la leyenda ──
   drawCard(t, dt) {

@@ -26,7 +26,7 @@ class Prop extends Ent {
 // ══════════════════════════ VILLA RISTRA ══════════════════════════
 export function villa() {
   const L = new Level('villa'); const r = rng(2024);
-  L.title = 'VILLA RISTRA'; L.sub = 'CAPA I · LA PIEL'; L.music = 'village';
+  L.title = '리스트라 마을'; L.sub = '제1겹 · 껍질'; L.music = 'village';
   L.sky = [15, 12, 12, 12]; L.fog = [52, 120, 15]; L.dark = 0; L.amb = 0.5; L.skyOff = 0.12;
   const done = !!flag('jefe');
   const g = { top: TI.hierba, side: TI.estrato, sideTop: TI.hierbaLado, mat: 'grass' };
@@ -121,7 +121,7 @@ export function villa() {
 // ══════════════════════════ LA CISTERNA ══════════════════════════
 export function cisterna() {
   const L = new Level('cisterna'); const r = rng(4242);
-  L.title = 'LA CISTERNA'; L.sub = 'CAPA II · LA TÚNICA'; L.music = 'cistern';
+  L.title = '물 저장소'; L.sub = '제2겹 · 속껍질'; L.music = 'cistern';
   L.sky = [0, 0, 1, 1]; L.fog = [15, 34, 0]; L.dark = 1.0; L.amb = 0.45; L.stars = 0; L.killY = -14; L.camFree = true; L.camBase = { dist: 7.8, pitch: 0.56 };
   const filled = !!flag('agua');
   const fl = (x0, z0, x1, z1, y = 0, tile = TI.losa) => L.block(x0, y - 2, z0, x1, y, z1, { top: tile, side: TI.losaOsc, mat: 'stone' });
@@ -136,7 +136,7 @@ export function cisterna() {
   // ── R0: el Brocal ──
   fl(-4, -4, 4, 4); L.decal(-1, -1, 1, 1, 0, TI.losaLagrima); L.decal(-1, -4, 1, -1, 0, TI.canalD);
   wall(-5, 4, 5, 5); wall(-5, -4, -4, 4, 0, WH, { vein: true }); wall(4, -4, 5, 4); wall(-5, -5, -1.2, -4); wall(1.2, -5, 5, -4);
-  room('r0', 'EL BROCAL', -4, -4, 4, 4);
+  room('r0', '우물 둘레', -4, -4, 4, 4);
   L.spawn.entrada = [0, 0, 1.2, Math.PI]; L.spawn.cis0 = [-2.6, 0, 1.4, Math.PI];
   L.decal(-3.4, 1.6, -1.8, 3.2, 0, TI.bancal); L.add(new Bancal(-2.6, 0, 2.4, 'cis0'));
   L.add(new Sign(2.4, 0, -2.8, -0.3, 'C_CISTERNA')); L.add(new Pot(3.2, 0, 3.2)); L.add(new Pot(2.4, 0, 3.4)); L.add(new Lantern(-3.2, 0, -3.2, { r: 5 }));
@@ -153,7 +153,7 @@ export function cisterna() {
   fl(6, -15.2, 9.6, -11.8, 0, TI.losaLagrima); wall(7, -16.2, 10.6, -15.2); wall(7, -11.8, 10.6, -10.8); wall(9.6, -15.2, 10.6, -11.8);
   if (!flag('grietaCis')) L.add(new Breakable(6.5, 0, -13.5, 1, WH, 3.4, { kind: 'grieta', key: 'grietaCis', cut: true }));
   if (!flag('pp_cis1')) L.add(new Pepita(8.4, 0.3, -13.5, 'pp_cis1')); wall(1.2, -21, 7, -20);
-  room('r1', 'SALA DE LOS PULGONES', -6, -20, 6, -8);
+  room('r1', '진딧물의 방', -6, -20, 6, -8);
   for (const [x, z] of [[-4.6, -9.6], [4.6, -9.6], [-4.6, -18.4], [4.6, -18.4]]) L.add(new Lantern(x, 0, z, { r: 4.5 }));
   for (let i = 0; i < 9; i++) L.add(new Chive(-5 + r() * 10, 0, -19 + r() * 10));
   L.add(new Pot(-5.2, 0, -14)); L.add(new Pot(5.2, 0, -13)); L.add(new Pot(5.2, 0, -14.2));
@@ -176,7 +176,7 @@ export function cisterna() {
   wall(-10, -45, -9, -37.2, -3, WH + 3); wall(-10, -34.8, -9, -24, -3, WH + 3); L.block(-10, -0.6, -37.2, -9, WH, -34.8, { side: TI.ladrillo, sideTop: TI.cornisa });
   wall(9, -45, 10, -27.1, -3, WH + 3); wall(9, -24.9, 10, -24, -3, WH + 3); L.block(9, 0.95, -27.1, 10, WH, -24.9, { side: TI.ladrillo, sideTop: TI.cornisa }); L.block(9, -3, -27.1, 10, 0, -24.9, { side: TI.ladrillo });
   wall(-10, -45, -1.6, -44); wall(1.6, -45, 10, -44);
-  room('r2', 'LAS PLAÑIDERAS', -9, -44, 9, -24);
+  room('r2', '우는 석상들', -9, -44, 9, -24);
   for (const [x, z] of [[-8, -25], [8, -25], [-8, -43], [8, -43]]) L.add(new Lantern(x, 0, z, { r: 5 }));
   L.add(new Sign(3, 0, -26.6, 0, 'C_PLANIDERAS')); L.add(new Sign(7.4, 0, -27.3, -0.5, 'C_RATONERA'));
   L.pool = L.water(-9, -41, 9, -28, filled ? -0.32 : -3.05, { tile: TI.aguaOsc, on: filled, kind: 'waterGlow' });
@@ -197,7 +197,7 @@ export function cisterna() {
   fl(-24, -41, -10, -31, -3); L.decal(-11, -37, -10, -35, -3, TI.canalD);
   fl(-10, -37.2, -9, -34.8, -3, TI.canalD);
   wall(-25, -42, -10, -41, -3, WH + 1); wall(-25, -31, -10, -30, -3, WH + 1); wall(-25, -41, -24, -31, -3, WH + 1, { vein: true });
-  room('r3', 'SALA DEL PESO', -24, -41, -10, -31);
+  room('r3', '무게추의 방', -24, -41, -10, -31);
   for (const [x, z] of [[-11.5, -39.5], [-22.5, -32.5], [-22.5, -39.5]]) L.add(new Lantern(x, -3, z, { r: 5 }));
   L.block(-23.5, -3, -38, -20.5, -2.5, -34, { top: TI.losaLagrima, side: TI.zocalo }); L.ramp(-20.5, -37, -19.5, -35, -3, -2.5, 'w', { top: TI.losa, side: TI.zocalo });
   L.add(new Chest(-22.4, -2.5, -36, Math.PI / 2, 'mondador', { key: 'cofreMondador' }));
@@ -213,7 +213,7 @@ export function cisterna() {
   // ── R4: sala del aforo (este, tras la ratonera) ──
   fl(10, -34, 24, -19); wall(10, -19, 25, -18); wall(10, -35, 25, -34); wall(24, -34, 25, -19, 0, WH, { vein: true }); wall(10, -24.9, 11, -19); wall(10, -34, 11, -27.1);
   L.block(10, 0.95, -27.1, 11, WH, -24.9, { side: TI.ladrillo, sideTop: TI.cornisa }); L.addSolid({ x0: 10, x1: 11, z0: -27.1, z1: -24.9, y0: 0, y1: 0.95, gap: true, noClimb: true, noCam: true }); L.decal(10, -27.1, 11, -24.9, 0, TI.canalD);
-  room('r4', 'SALA DEL AFORO', 11, -34, 24, -19);
+  room('r4', '수위의 방', 11, -34, 24, -19);
   for (const [x, z] of [[12.5, -20.5], [22.5, -20.5], [12.5, -32.5]]) L.add(new Lantern(x, 0, z, { r: 5 }));
   L.decal(12.2, -22.6, 14.2, -20.8, 0, TI.bancal); L.add(new Bancal(13.2, 0, -21.7, 'cis4')); L.spawn.cis4 = [15, 0, -21.7, -1.57];
   L.block(19.6, 0, -34, 24, 2.3, -29.6, { top: TI.losaLagrima, side: TI.ladrillo, sideTop: TI.cornisa });
@@ -229,7 +229,7 @@ export function cisterna() {
   for (let i = 0; i < 10; i++) { const x = -10 + r() * 19, z = -71 + r() * 20; L.decal(x, z, x + 1, z + 1, 0, r() < 0.5 ? TI.losaRota : TI.moho); }
   wall(-12, -50, -1.6, -49); wall(1.6, -50, 12, -49); wall(-12, -73, 12, -72, 0, WH + 2, { vein: true }); wall(-12, -72, -11, -50, 0, WH + 2); wall(11, -72, 12, -50, 0, WH + 2);
   for (const [x, z] of [[-11, -72], [8, -72], [-11, -53], [8, -53]]) L.block(x, 0, z, x + 3, WH + 2, z + 3, { side: TI.ladrillo, sideTop: TI.cornisa, top: TI.losaOsc });
-  room('r5', 'EL DESAGÜE', -11, -72, 11, -50);
+  room('r5', '배수구', -11, -72, 11, -50);
   for (const [x, z] of [[-7.5, -51], [7.5, -51], [-10.2, -62], [10.2, -62], [-7.5, -71], [7.5, -71]]) L.add(new Lantern(x, 0, z, { r: 6 }));
   L.decal(-10.2, -58.9, -8.4, -57.1, 0, TI.bancal); L.add(new Bancal(-9.3, 0, -58, 'cisJ1', { noSave: true })); L.decal(8.4, -58.9, 10.2, -57.1, 0, TI.bancal); L.add(new Bancal(9.3, 0, -58, 'cisJ2', { noSave: true }));
   L.arenaBars = L.add(new Bars(0, 0, -50.2, 3.2, 2.6, 'x', { open: true }));

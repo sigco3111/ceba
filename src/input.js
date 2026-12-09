@@ -9,17 +9,17 @@ const MAP = {
   c1: ['KeyU'], c2: ['KeyI'], c3: ['KeyO'], start: ['Enter', 'Escape'], l: ['KeyQ'], r: ['KeyE'],
 };
 const ALT = { up: 'cu', down: 'cd', left: 'cl', right: 'cr' };
-const KEYS_NAME = { a: 'ESP', b: 'J', z: 'MAY', c1: 'U', c2: 'I', c3: 'O', start: 'INTRO', l: 'Q', r: 'E' };
+const KEYS_NAME = { a: 'SPC', b: 'J', z: 'SFT', c1: 'U', c2: 'I', c3: 'O', start: 'ENT', l: 'Q', r: 'E' };
 // rótulos de los botones tal como se ven ahora mismo en el HUD (teclado o mando): se reescribe al cambiar de aparato
 export const KEYNAME = { ...KEYS_NAME };
 // por marca: nombre, rótulo de cada botón y cuál de los cuatro botones de la derecha es A (ia) y cuál C2 y «atrás» (ic).
 // Los índices son los del mando «standard» del navegador, que van por posición: 0 abajo, 1 derecha, 2 izquierda, 3 arriba.
 // En los de Nintendo la A está a la derecha, así que ahí se intercambian.
 export const PADS = {
-  xbox: { name: 'Mando de Xbox', a: 'A', b: 'X', c1: 'Y', c2: 'B', c3: 'RT', z: 'LT', l: 'LB', r: 'RB', start: 'START', ia: 0, ic: 1 },
-  ps: { name: 'Mando de PlayStation', a: '×', b: '□', c1: '△', c2: '○', c3: 'R2', z: 'L2', l: 'L1', r: 'R1', start: 'OPTIONS', ia: 0, ic: 1 },
-  switch: { name: 'Mando de Switch', a: 'A', b: 'Y', c1: 'X', c2: 'B', c3: 'ZR', z: 'ZL', l: 'L', r: 'R', start: '+', ia: 1, ic: 0 },
-  otro: { name: 'Mando', a: 'A', b: 'X', c1: 'Y', c2: 'B', c3: 'RT', z: 'LT', l: 'LB', r: 'RB', start: 'START', ia: 0, ic: 1 },
+  xbox: { name: 'Xbox 패드', a: 'A', b: 'X', c1: 'Y', c2: 'B', c3: 'RT', z: 'LT', l: 'LB', r: 'RB', start: 'START', ia: 0, ic: 1 },
+  ps: { name: 'PlayStation 패드', a: '×', b: '□', c1: '△', c2: '○', c3: 'R2', z: 'L2', l: 'L1', r: 'R1', start: 'OPTIONS', ia: 0, ic: 1 },
+  switch: { name: 'Switch 패드', a: 'A', b: 'Y', c1: 'X', c2: 'B', c3: 'ZR', z: 'ZL', l: 'L', r: 'R', start: '+', ia: 1, ic: 0 },
+  otro: { name: '패드', a: 'A', b: 'X', c1: 'Y', c2: 'B', c3: 'RT', z: 'LT', l: 'LB', r: 'RB', start: 'START', ia: 0, ic: 1 },
 };
 export const padBrand = id => /xbox|xinput|microsoft|045e/i.test(id) ? 'xbox' : /playstation|dualshock|dualsense|sony|054c|ps[345] /i.test(id) ? 'ps' : /nintendo|switch|joy-?con|pro controller|057e/i.test(id) ? 'switch' : 'otro';
 // lectura de un mando: botones por índice, palancas y cruceta. Los que no son «standard» se leen a ojo:

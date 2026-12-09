@@ -39,7 +39,7 @@ export function* yayaTalk(n, p) {
   if (!flag('yaya')) { yield* G.say(null, 'YAYA_1'); flag('yaya', 1); }
   if ((sv.pepitas || 0) >= 4) {
     yield* G.say(null, 'YAYA_TRATO');
-    const i = yield* G.choose('YAYA_Q', ['SÍ', 'NO']);
+    const i = yield* G.choose('YAYA_Q', ['응', '아니']);
     if (i === 0) { sv.pepitas -= 4; flag('anillosYaya', (flag('anillosYaya') || 0) + 1); yield* G.say(null, 'YAYA_SI'); yield* G.giveItem('capa'); writeSave(); }
     else yield* G.say(null, 'YAYA_NO');
   } else yield* G.say(null, flag('pepita') ? TXT.YAYA_FALTAN(4 - (sv.pepitas || 0)) : 'YAYA_2');
@@ -52,7 +52,7 @@ export function sello(L) {
 }
 function hoyo(L) {
   const m = A.tileBox(1.7, 0.03, 1.7, { all: TI.negro }).mesh(A.tileModelMat()); m.position.set(0, 0.01, -66); L.group.add(m);
-  L.add(new Paso(0, 0, -66, 'BAJAR', bajarAPulpa, { ir: 1.5, hh: 0.3 }));
+  L.add(new Paso(0, 0, -66, '내려가기', bajarAPulpa, { ir: 1.5, hh: 0.3 }));
 }
 function* selloRoto(L) {
   const p = G.player; yield* wait(0.5);
@@ -94,7 +94,7 @@ export function* pulpaEnter(L, from, o = {}) {
     }
     G.cam.yaw = 0; cineOff(p, 0.9);
   }
-  G.areaTitle(L.title, flag('raiz') ? 'LA RAÍZ MADRE VUELVE A BEBER' : L.sub);
+  G.areaTitle(L.title, flag('raiz') ? '어미 뿌리가 다시 마신다' : L.sub);
 }
 export function* subirACisterna(p, e) {
   cineOn(p); yield* walkTo(p, e.pos.x + 1.1, e.pos.z, 1.5); p.yaw = -Math.PI / 2;
@@ -127,7 +127,7 @@ export function* lombrizTalk(n, p) { yield* G.say(null, flag('fin2') ? 'LOMBRIZ_
 export function* pasoTalk(n, p) {
   if (n.cryT > 0) { yield* G.say(null, 'PASO_AY'); return; }
   seen('caracol'); yield* G.say(null, 'PASO_1');
-  const i = yield* G.choose('PASO_Q', ['5 AJOS · 12', 'RIEGO · 10', 'NADA']);
+  const i = yield* G.choose('PASO_Q', ['마늘 5쪽 · 12', '물주기 · 10', '안 삼']);
   if (i === 2) { yield* G.say(null, 'PASO_NO'); return; }
   yield* buy(i === 0 ? 'ajos' : 'riego', p, 'PASO');
 }
@@ -174,7 +174,7 @@ export function boss2Start(p) {
     b.depth = 0.9; b.rise(); yield* wait(1.3);
     yield* G.say('CANDELA', 'JEFE2_1', { voice: 2.1 });
     b.roar(); yield* wait(0.9);
-    G.areaTitle('CAVADOR', 'ALACRÁN CEBOLLERO'); seen('cavador');
+    G.areaTitle('카바도르', '양파 전갈'); seen('cavador');
     G.boss = b; b.shown = true; b.start(); audio.music('boss2', { fade: 0.2 });
     cineOff(p, 0.9);
   });
@@ -182,7 +182,7 @@ export function boss2Start(p) {
 export function afterBoss2Props(L, fresh = false) {
   const ch = L.add(new Chest(0, 0, -50.5, 0, 'capa', { big: true, key: 'cofreCapa2', hidden: fresh })); L.capaChest = ch;
   const beam = A.makeBeam(12, 1.0); beam.position.set(0, 0, -64.5); beam.material.uniforms.uHide.value = 0.5; L.group.add(beam); L.light(0, 2, -64.5, 6);
-  L.add(new Paso(0, 0, -64.5, 'SUBIR', salidaRaicera, { sparks: true }));
+  L.add(new Paso(0, 0, -64.5, '올라가기', salidaRaicera, { sparks: true }));
 }
 function* salidaRaicera(p) {
   cineOn(p); audio.sfx('sprout'); audio.music(null, { fade: 1 }); p.faceOv = 'happy';
@@ -254,11 +254,11 @@ function* ending2(L) {
   // tarjeta final
   yield* G.cam.to(0, 14, 30, 0, 5, -10, 3.5, 44);
   yield* G.fade(1, 1.2, 0);
-  let t0 = 0; UI.top = (t, dt) => { t0 += dt; t.textC(TXT.FIN2[0], W / 2, 52, 6); if (t0 > 0.8) t.textC(TXT.FIN2[1], W / 2, 68, 15, 3); if (t0 > 1.8) { t.textC(TXT.FIN2[2], W / 2, 102, 13); for (let i = 0; i < 3; i++) t.arc(W / 2, 200, 100 - i * 6, 101 - i * 6, -0.9, 0.9, [15, 14, 7][i]); } if (t0 > 3 && Math.floor(t0 * 2) % 2) t.textC('Pulsa Espacio', W / 2, 150, 6); };
+  let t0 = 0; UI.top = (t, dt) => { t0 += dt; t.textC(TXT.FIN2[0], W / 2, 52, 6); if (t0 > 0.8) t.textC(TXT.FIN2[1], W / 2, 68, 15, 3); if (t0 > 1.8) { t.textC(TXT.FIN2[2], W / 2, 102, 13); for (let i = 0; i < 3; i++) t.arc(W / 2, 200, 100 - i * 6, 101 - i * 6, -0.9, 0.9, [15, 14, 7][i]); } if (t0 > 3 && Math.floor(t0 * 2) % 2) t.textC('스페이스를 누르세요', W / 2, 150, 6); };
   audio.jingle('capa3'); yield* wait(3);
   for (;;) { yield; if (G.input.hit('a') || G.input.hit('start')) break; }
   UI.top = null; flag('fin2', 1); G.save.spawn = { level: 'pulpa', at: 'pul0' }; writeSave();
   G.cam.yaw = Math.PI; cineOff(p, 0.01); p.faceOv = null;
   yield* G.fade(0, 0.8, 0);
-  G.areaTitle(L.title, 'LA RAÍZ MADRE VUELVE A BEBER');
+  G.areaTitle(L.title, '어미 뿌리가 다시 마신다');
 }

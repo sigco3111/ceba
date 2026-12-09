@@ -189,7 +189,7 @@ export const touch = {
       O.disc(kx, ky + 1, 11, 0); O.disc(kx, ky, 11, 0); O.disc(kx, ky, 10, 4); O.disc(kx, ky - 1, 9, 9); O.ring(kx, ky - 1, 6, 10, 1); O.disc(kx, ky - 1, 3, 15); O.px(kx - 5, ky - 5, 7); O.px(kx - 4, ky - 6, 7);
     } else if (on && G.mode === 'play' && lv.size) {
       ghost(O, sx, sy, 24, 5); ghost(O, sx, sy, 10, 5);
-      if (!flag('h_tactil')) O.textC('Mover', sx, sy + 28, 6);
+      if (!flag('h_tactil')) O.textC('이동', sx, sy + 28, 6);
     }
     // botones
     const pr = b => input.down[b];
@@ -228,7 +228,7 @@ export const touch = {
     B('r', 8, 2, (x, y) => arrow(O, x + 2, y, 1, 7));
     // primera vez: qué es cada cosa
     if (on && G.mode === 'play' && !flag('h_tactil') && G.save.flags.intro) {
-      const a = L.btn.a; O.textC('Arrastra: cámara', Math.round((L.OW * 0.42 + a.x - 30) / 2), L.st + 34, 6);
+      const a = L.btn.a; O.textC('드래그: 카메라', Math.round((L.OW * 0.42 + a.x - 30) / 2), L.st + 34, 6);
       if (Math.hypot(p.vel.x, p.vel.z) > 1 && stick.on) { learnT += dt; if (learnT > 2.5) flag('h_tactil', 1); }
     }
     flush();
@@ -240,6 +240,6 @@ function drawPortrait(t) {
   const a = ease.io(clamp((tt % 2.4) / 0.9)), w = Math.round(lerp(18, 32, a)), h = Math.round(lerp(32, 18, a));
   t.rrect(cx - (w >> 1) - 1, cy - 30 - (h >> 1) - 1, w + 2, h + 2, 9, 3); t.rrect(cx - (w >> 1) + 1, cy - 30 - (h >> 1) + 1, w - 2, h - 2, 1, 2);
   t.disc(cx, cy - 30, 3, 10);
-  t.textC('Gira el móvil', cx, cy, 7, 2); t.textC('Ceba se juega en apaisado', cx, cy + 22, 13);
+  t.textC('휴대폰을 돌려 줘', cx, cy, 7, 2); t.textC('세바는 가로 화면에서 플레이해', cx, cy + 22, 13);
 }
 function flush() { O.rgba(img.data); ctx.putImageData(img, 0, 0); }

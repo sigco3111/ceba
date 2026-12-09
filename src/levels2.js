@@ -17,7 +17,7 @@ import { audio } from './audio.js';
 // ══════════════════════════ EL RAIGAL ══════════════════════════
 export function pulpa() {
   const L = new Level('pulpa'); const r = rng(909);
-  L.title = 'EL RAIGAL'; L.sub = 'CAPA III · LA PULPA'; L.music = 'pulp';
+  L.title = '라이갈'; L.sub = '제3겹 · 과육'; L.music = 'pulp';
   L.sky = [2, 2, 1, 0]; L.fog = [26, 70, 1]; L.dark = 1.45; L.amb = 0.5; L.stars = 1; L.skyOff = 0.0;
   const done = !!flag('raiz');
   const g = { top: TI.pulpa, side: TI.pulpaLado, mat: 'grass' };
@@ -38,7 +38,7 @@ export function pulpa() {
   L.decal(7, 35, 9, 37, 0, TI.bancal); L.add(new Bancal(8, 0, 36, 'pul0'));
   L.add(new Sign(3.4, 0, 31.4, 0.3, 'C_RAIGAL')); L.add(new Lantern(-3.4, 0, 31.6, { r: 6 })); L.add(new Lantern(6.2, 0, 32.2, { r: 5 }));
   const beam = A.makeBeam(22, 1.6); beam.position.set(0, -0.3, 37); beam.material.uniforms.uHide.value = 0.82; L.group.add(beam); L.light(0, 2, 37, 7);
-  L.add(new S.Paso(-6.4, 0, 37, 'SUBIR', S.subirACisterna, { ir: 1.7 }));
+  L.add(new S.Paso(-6.4, 0, 37, '올라가기', S.subirACisterna, { ir: 1.7 }));
   const liana = new MB().box(0.14, 22, 0.14, [104, 32, 8, 32]).mesh(mat(A.sheetA().tex)); liana.position.set(-6.4, 0, 37); L.group.add(liana);
   // ── Lombriguera: la plaza de las lombrices ──
   const houses = [[-9.5, 14.5, 1.1, 0.9, 7], [10, 15.5, 1.2, -0.9, 14], [-14, 5.5, 1.0, 1.5, 15], [13.5, 6.5, 1.05, -1.6, 7], [-12, 22, 0.95, 0.6, 14], [12, 24, 1.0, -0.5, 15], [17, -4, 1.1, -1.2, 7]];
@@ -110,7 +110,7 @@ export function pulpa() {
 // ══════════════════════════ LA RAICERA ══════════════════════════
 export function raicera() {
   const L = new Level('raicera'); const r = rng(5150);
-  L.title = 'LA RAICERA'; L.sub = 'BAJO LA RAÍZ MADRE'; L.music = 'roots';
+  L.title = '뿌리 굴'; L.sub = '어미 뿌리 아래'; L.music = 'roots';
   L.sky = [0, 0, 2, 2]; L.fog = [15, 34, 0]; L.dark = 1.0; L.amb = 0.45; L.killY = -14; L.camFree = true; L.camBase = { dist: 7.8, pitch: 0.56 };
   const WH = 4.2;
   const fl = (x0, z0, x1, z1, y = 0, tile = TI.raizLosa, deep = 2) => L.block(x0, y - deep, z0, x1, y, z1, { top: tile, side: TI.tierraOsc, mat: 'stone' });
@@ -121,18 +121,18 @@ export function raicera() {
   // ── R0: el Vestíbulo ──
   fl(-4, -4, 4, 5.5); wall(-5, 5.5, 5, 6.5); wall(-5, -4, -4, 5.5); wall(4, -4, 5, 5.5); wall(-5, -5, -1.2, -4); wall(1.2, -5, 5, -4);
   L.block(-1.7, 0, 5.48, 1.7, 3.4, 5.5, { side: TI.puertaRaiz, faces: 'n', noCol: true });
-  room('r0', 'EL VESTÍBULO', -4, -4, 4, 5.5);
+  room('r0', '현관', -4, -4, 4, 5.5);
   L.spawn.entrada = [0, 0, 3.2, Math.PI]; L.spawn.rai0 = [-2.6, 0, 0.4, Math.PI];
   L.decal(-3.4, 0.8, -1.8, 2.4, 0, TI.bancal); L.add(new Bancal(-2.6, 0, 1.6, 'rai0'));
   L.add(new Sign(2.4, 0, -2.6, -0.3, 'C_RAICERA')); L.add(new Lantern(3.2, 0, 2.4, { r: 5 })); L.add(new Lantern(-3.2, 0, -3.2, { r: 5 }));
   L.add(new Pot(3.3, 0, 4.4, { loot: { tears: 1, ajo: 1, ajoN: 2 } })); L.add(new Pot(2.3, 0, 4.6));
-  L.add(new S.Paso(0, 0, 5.2, 'SALIR', S.salirRaicera, { ir: 1.5 }));
+  L.add(new S.Paso(0, 0, 5.2, '나가기', S.salirRaicera, { ir: 1.5 }));
   fl(-1.2, -8, 1.2, -4); wall(-2.2, -8, -1.2, -5); wall(1.2, -8, 2.2, -5);
 
   // ── R1: la Sala del Moho ──
   fl(-6, -20, 6, -8); moss(8, -6, -20, 6, -8);
   wall(-7, -8, -1.2, -7); wall(1.2, -8, 7, -7); wall(-7, -20, -6, -8); wall(6, -20, 7, -8); wall(-7, -21, -1.2, -20); wall(1.2, -21, 7, -20);
-  room('r1', 'SALA DEL MOHO', -6, -20, 6, -8);
+  room('r1', '곰팡이의 방', -6, -20, 6, -8);
   for (const [x, z] of [[-4.6, -9.6], [4.6, -9.6], [-4.6, -18.4], [4.6, -18.4]]) L.add(new Lantern(x, 0, z, { r: 4.5 }));
   L.add(new Sign(3.6, 0, -9.4, 0.2, 'C_MOHO')); L.add(new Pot(-5.2, 0, -14, { loot: { tears: 1, ajo: 0.8 } })); L.add(new Pot(5.2, 0, -13)); L.add(new Pot(5.2, 0, -14.2, { loot: { tears: 1, ajo: 0.8 } }));
   const r1in = L.add(new Bars(0, 0, -8.2, 2.4, 2.4, 'x', { open: true })), r1out = L.add(new Bars(0, 0, -20.2, 2.4, 2.4, 'x', { open: !!flag('rai1') }));
@@ -147,7 +147,7 @@ export function raicera() {
   fl(-8, -40, 8, -24); L.decal(-1, -40, 1, -24, 0, TI.canalD); L.decal(-8, -32, 8, -30, 0, TI.canalD); L.decal(-2, -33, 2, -29, 0, TI.losaLagrima); moss(8, -8, -40, 8, -24);
   wall(-9, -24, -1.2, -23); wall(1.2, -24, 9, -23); wall(-9, -41, -1.6, -40); wall(1.6, -41, 9, -40);
   wall(-9, -40, -8, -32.2); wall(-9, -29.8, -8, -24); wall(8, -40, 9, -32.2); wall(8, -29.8, 9, -24);
-  room('r2', 'EL CRUCE', -8, -40, 8, -24);
+  room('r2', '갈림길', -8, -40, 8, -24);
   for (const [x, z] of [[-6.6, -25.4], [6.6, -25.4], [-6.6, -38.6], [6.6, -38.6]]) L.add(new Lantern(x, 0, z, { r: 5 }));
   L.decal(-6.6, -27.6, -5, -25.8, 0, TI.bancal); L.add(new Bancal(-5.8, 0, -26.7, 'rai2')); L.spawn.rai2 = [-4, 0, -26.7, -1.57];
   L.add(new Sign(3.4, 0, -25.4, 0.2, 'C_CRUCE')); L.add(new Pot(6.8, 0, -36.6, { loot: { tears: 1, ajo: 0.8 } })); L.add(new Pot(-6.8, 0, -36.6)); L.add(new Pot(-6.8, 0, -35.4));
@@ -162,7 +162,7 @@ export function raicera() {
   fl(-14, -32.2, -8, -29.8); wall(-14, -33.2, -9, -32.2); wall(-14, -29.8, -9, -28.8);
   fl(-30, -40, -14, -22); moss(10, -30, -40, -14, -22);
   wall(-31, -41, -14, -40); wall(-31, -22, -14, -21); wall(-31, -40, -30, -22); wall(-15, -40, -14, -33.2); wall(-15, -28.8, -14, -22);
-  room('r3', 'SALA DE LA CERBATANA', -30, -40, -14, -22);
+  room('r3', '바람총의 방', -30, -40, -14, -22);
   for (const [x, z] of [[-16.4, -38.4], [-16.4, -23.6], [-28.4, -38.4], [-28.4, -23.6]]) L.add(new Lantern(x, 0, z, { r: 5 }));
   L.block(-29.4, 0, -33, -26, 0.4, -29, { top: TI.losaLagrima, side: TI.raizZocalo });
   L.add(new Chest(-27.8, 0.4, -31, Math.PI / 2, 'cerbatana', { big: true, key: 'cofreCerbatana' }));
@@ -182,7 +182,7 @@ export function raicera() {
   L.ramp(18, -27.4, 20.2, -21, -3, 0, 's', { top: TI.raizLosa, side: TI.tierraOsc });
   wall(13, -42, 27.6, -41, -3, WH + 3); wall(29.9, -42, 32, -41, -3, WH + 3); wall(13, -21, 32, -20, -3, WH + 3); wall(31, -41, 32, -21, -3, WH + 3); wall(13, -41, 14, -32.2); wall(13, -29.8, 14, -21);
   L.block(26.5, 0, -41, 27, 3.4, -31.6, { side: TI.raizMuro, sideTop: TI.raizCornisa, top: TI.tierraOsc });   // pretil: a la parte norte solo se entra por el moho
-  room('r4', 'SALA DE LA SAVIA', 14, -41, 31, -21);
+  room('r4', '수액의 방', 14, -41, 31, -21);
   for (const [x, z] of [[15, -40], [15, -22], [30, -22.2], [30, -39.8]]) L.add(new Lantern(x, 0, z, { r: 5 }));
   L.savia = L.water(18, -41, 26.5, -21, filled ? -0.32 : -3.05, { tile: TI.savia, on: filled, kind: 'savia' });
   L.decal(14.6, -23.6, 16.4, -21.8, 0, TI.bancal); L.add(new Bancal(15.5, 0, -22.7, 'rai4')); L.spawn.rai4 = [15.5, 0, -24.6, Math.PI];
@@ -204,7 +204,7 @@ export function raicera() {
   fl(-1.6, -46, 1.6, -40); wall(-2.6, -46, -1.6, -41); wall(1.6, -46, 2.6, -41);
   L.block(-11, -2, -68, 11, 0, -46, { top: TI.raizLosa, side: TI.tierraOsc, mat: 'dirt' }); L.decal(-5, -62, 5, -52, 0, TI.tierraOsc); moss(16, -11, -68, 11, -46);
   wall(-12, -46, -1.6, -45); wall(1.6, -46, 12, -45); wall(-12, -69, 12, -68, 0, WH + 2); wall(-12, -68, -11, -46, 0, WH + 2); wall(11, -68, 12, -46, 0, WH + 2);
-  room('r5', 'LA MADRIGUERA', -11, -68, 11, -46);
+  room('r5', '은신굴', -11, -68, 11, -46);
   for (const [x, z] of [[-10.2, -47], [10.2, -47], [-10.2, -57], [10.2, -57], [-10.2, -67], [10.2, -67]]) L.add(new Lantern(x, 0, z, { r: 6 }));
   L.decal(-10.4, -51.9, -8.6, -50.1, 0, TI.bancal); L.add(new Bancal(-9.5, 0, -51, 'raiJ1', { noSave: true })); L.decal(8.6, -51.9, 10.4, -50.1, 0, TI.bancal); L.add(new Bancal(9.5, 0, -51, 'raiJ2', { noSave: true }));
   for (const [x, z] of [[-10, -65], [10, -65], [-10, -62.6], [10, -62.6]]) L.add(new Pot(x, 0, z, { loot: { tears: 1, ajo: 1, ajoN: 2 } }));

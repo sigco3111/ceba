@@ -184,7 +184,7 @@ export class Pepita extends Ent {
     if (!this.vel && Math.hypot(p.pos.x - this.pos.x, p.pos.z - this.pos.z) < 0.75 + p.r && Math.abs(p.pos.y + 0.4 - this.pos.y) < 1.3 && G.lock <= 0) {
       flag(this.key, 1); flag('pepita', 1); G.save.pepitas = (G.save.pepitas || 0) + 1; writeSave(); audio.jingle('seed'); p.sqV = 8; p.face('happy', 1);
       fx.burst(P.star, this.pos.x, this.pos.y + 0.3, this.pos.z, 14, { speed: 3, up: 3.5, g: 5, life: 0.7, size: 0.42 }); fx.ring(p.pos.x, p.groundY, p.pos.z, { r1: 2.4, t: 0.5, c: 10, th: 0.25 }); fx.flash(10, 0.06);
-      G.toast(`Pepita de oro · ${G.save.pepitas}`, 'pepita'); G.hintOnce('pepita', 'H_PEPITA');
+      G.toast(`황금 씨앗 · ${G.save.pepitas}`, 'pepita'); G.hintOnce('pepita', 'H_PEPITA');
       const i = this.level.lights.indexOf(this.light); if (i >= 0) this.level.lights.splice(i, 1); this.kill();
     }
   }

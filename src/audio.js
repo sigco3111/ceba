@@ -30,7 +30,7 @@ function parseMel(str) {
     if (i >= src.length) break;
     re.lastIndex = i;
     const m = re.exec(src);
-    if (!m || m[0].length === 0) throw new Error('partitura: no entiendo «' + src.slice(i, i + 12) + '»');
+    if (!m || m[0].length === 0) throw new Error('악보: 이해할 수 없음 «' + src.slice(i, i + 12) + '»');
     i = re.lastIndex;
     if (m[1]) continue;
     if (m[3]) {
@@ -64,7 +64,7 @@ function parseDrum(str) {
     if (i >= src.length) break;
     re.lastIndex = i;
     const m = re.exec(src);
-    if (!m || m[0].length === 0) throw new Error('percusión: no entiendo «' + src.slice(i, i + 12) + '»');
+    if (!m || m[0].length === 0) throw new Error('퍼커션: 이해할 수 없음 «' + src.slice(i, i + 12) + '»');
     i = re.lastIndex;
     if (m[1]) continue;
     if (m[2]) { const len = m[3] ? +m[3] : l; ev.push({ step, len, d: m[2], v }); step += len; }
