@@ -62,6 +62,6 @@
 ## 한국어판 메모
 
 - 게임 내 텍스트 전량 한국어 번역 (대사, 아이템, 도감, 지도, 메뉴, 튜토리얼, 오류 메시지 포함).
-- 한글 표시를 위해 **Galmuri 7** 비트맵 폰트의 한글 글리프를 게임의 픽셀 폰트 엔진(`src/kfont.js`)에 내장했습니다. Galmuri는 [quiple/galmuri](https://github.com/quiple/galmuri) (© 2019–2025 이민서)의 글꼴로, SIL Open Font License 1.1에 따라 사용했습니다. 라이선스 전문은 [OFL.galmuri.txt](OFL.galmuri.txt)를 참고하세요.
+- 한글 표시를 위해 **Galmuri 9** 비트맵 폰트의 한글 글리프를 게임의 픽셀 폰트 엔진(`src/kfont.js`)에 내장했습니다. Galmuri는 [quiple/galmuri](https://github.com/quiple/galmuri) (© 2019–2025 이민서)의 글꼴로, SIL Open Font License 1.1에 따라 사용했습니다. 라이선스 전문은 [OFL.galmuri.txt](OFL.galmuri.txt)를 참고하세요.
 - 키 배지 등 3×5 축약 폰트가 쓰이는 자리에는 한글이 들어가지 않아 SPC/SFT/ENT 등 영문 표기를 유지했습니다.
 - 번역: Instinct (비공식). 원작자의 검수를 거치지 않았습니다.
