@@ -1,48 +1,67 @@
 <div align="center">
 
-# 🧅 CEBA — El mundo de siete capas
+# 🧅 세바 (CEBA) — 일곱 겹의 세계 · 한국어판
 
-**Aventura 3D tipo Ocarina de una cebolla dulce, con arte estilo picoCAD.**
+**달콤한 양파의 3D 어드벤처 (젤다 풍), picoCAD 스타일 아트 — 한국어 번역판**
 
-[▶ Jugar](https://gavilanbe.github.io/ceba/)
+[▶ 플레이하기](https://sigco3111.github.io/ceba/)
 
 </div>
 
-En Bulbo no llueve: toda el agua que hay la ha llorado alguien. Por eso las cebollas hacen llorar al mundo. Ceba nació dulce y a su lado no llora nadie… hasta que pierde una capa.
+> ⚠️ **비공식 한국어 번역판입니다.** 원작: [gavilanbe/ceba](https://github.com/gavilanbe/ceba) (스페인어). 원 저장소에는 별도의 라이선스 파일이 없어, 원작자 크레딧을 명시하고 비공식 번역판임을 밝힌 채 공개합니다. 원작자가 내리기를 요청하면 비공개로 전환합니다. 원본 README는 [README.es.md](README.es.md)에 그대로 남아 있습니다.
 
-- **Capas**: son la vida y el tamaño: una cebollita por capa en el marcador, y cada una aguanta dos golpes. Entera mueves bloques; con una sola cabes por las ratoneras.
-- **Pelarse**: sueltas una nube que hace llorar a plagas, vecinos y estatuas, y dejas una muda que pesa en las placas.
-- **Bancales**: plántate para recuperar capas y guardar.
-- **Capítulo I**: Villa Ristra, la Hoja del Bancal Viejo, la Cisterna y Tapona, la babosa que lleva el tapón del desagüe de sombrero.
-- **Capítulo II**: el Ajo Bravo revienta el sello de moho y se baja a la Pulpa: el Raigal de las lombrices, las setas trampolín, la Raicera, la Cerbatana, Cavador el alacrán cebollero… y Don Mildiu.
-- **Técnicas de la Hoja**: mantén el tajo y suelta para el remolino; en el aire, el tajo cae en picado.
-- **Zarcillo**: látigo-gancho escondido en el Raigal; se agarra a los ganchos y te lleva volando, trae botín lejano y pone a los gorgojos patas arriba.
-- **Pepitas de oro**: doce escondidas por el mundo; la Yaya Morada cambia cuatro por un anillo de capa.
+벌브에는 비가 내리지 않습니다. 모든 물은 누군가가 흘린 눈물입니다. 그래서 양파들은 세상을 울립니다. 세바는 달콤하게 태어나 옆에서는 아무도 울지 못합니다… 껍질을 잃기 전까지는요.
 
-## Controles
+- **껍질**: 목숨이자 몸집. 표시기에 껍질마다 작은 양파 하나, 각 껍질은 두 번까지 맞아 줍니다. 온전하면 블록을 밀고, 한 겹만 남으면 쥐구멍을 지납니다.
+- **허물 벗기**: 벗기면 역병, 이웃, 석상을 울리는 구름을 뿜고, 저울판을 눌러 줄 무거운 허물을 남깁니다.
+- **텃밭**: 몸을 심으면 껍질을 회복하고 저장합니다.
+- **챕터 I**: 리스트라 마을, 오래된 텃밭의 잎, 물 저장소, 배수구 마개를 모자처럼 쓴 민달팽이 타포나.
+- **챕터 II**: 난폭 마늘이 곰팡이 봉인을 부수면 과육으로: 지렁이들의 라이갈, 트램펄린 버섯, 뿌리 굴, 바람총, 양파 전갈 카바도르… 그리고 돈 밀디우.
+- **잎의 기술**: 베기를 누르고 있다 놓으면 회오리, 공중에서는 급강하.
+- **덩굴손**: 라이갈에 숨겨진 채찍 갈고리. 고리에 매달려 날고, 먼 전리품을 끌어오고, 바구미를 뒤집습니다.
+- **황금 씨앗**: 세계 곳곳에 숨겨진 열두 알. 보라 할매가 네 알을 껍질 반지 하나로 바꿔 줍니다.
 
-| Tecla | Acción |
+## 실행 화면
+
+| 타이틀 | 플레이 |
 |---|---|
-| WASD | moverse |
-| Espacio | acción / rodar |
-| J | la Hoja (mantener y soltar: remolino; en el aire: picado) |
-| Mayús | fijar objetivo |
-| U, I, O | objetos |
-| Flechas, ratón (clic) o Q/E | mover la cámara |
-| R / rueda | zoom |
-| C | cámara a la espalda |
-| Q, E | pasar página en la pausa |
-| Intro | pausa |
-| Mantener Intro | saltar la intro |
+| ![타이틀](screenshots/title.png) | ![플레이](screenshots/play.png) |
 
-**En el móvil** (apaisado): el pulgar izquierdo mueve a Ceba con una palanca que aparece donde toques; a la derecha están los botones A, B, Z y los tres bolsillos (U, I, O); arrastrar por la derecha mueve la cámara y dos toques la ponen a la espalda; arriba, la lupa (zoom) y la pausa. En los diálogos basta con tocar la pantalla. `?touch` enseña el mando en el ordenador.
+| 대화 | 일시정지 메뉴 |
+|---|---|
+| ![대화](screenshots/dialogue.png) | ![메뉴](screenshots/menu.png) |
 
-**Con mando**: vale cualquiera que reconozca el navegador (Xbox, PlayStation, Switch, genéricos); se conecta, se pulsa un botón y los rótulos de pantalla pasan a los de su marca. Palanca izquierda o cruceta para moverse y para los menús, palanca derecha para la cámara (pulsarla la pone a la espalda; pulsar la izquierda, zoom), A acción, X la Hoja, LT fijar, Y · B · RT los bolsillos, LB · RB giran la cámara y pasan página en la pausa, START pausa. En los de Nintendo la A es la de la derecha. Vibra con los golpes (se quita en la pausa).
+## 조작법
 
-## Cómo está hecho
+| 키 | 동작 |
+|---|---|
+| WASD | 이동 |
+| 스페이스 | 액션 / 구르기 |
+| J | 잎 (누르고 놓기: 회오리; 공중: 급강하) |
+| 시프트 | 조준 고정 |
+| U, I, O | 아이템 |
+| 방향키, 마우스(클릭), Q/E | 카메라 |
+| R / 휠 | 줌 |
+| C | 뒤에서 보기 |
+| Q, E | 일시정지 메뉴 페이지 넘기기 |
+| 엔터 | 일시정지 |
+| 엔터 길게 | 인트로 건너뛰기 |
 
-Web sin build (módulos ES y three.js en `vendor/`). Cada modelo es una malla de pocos lados con una hoja de textura de 128×128 pintada por código en paleta PICO-8; la luz es plana por cara y la sombra se hace por tramado. `taller.html?m=ceba` enseña cualquier modelo girando junto a su hoja de textura.
+**모바일**(가로 화면): 왼쪽 엄지로 나타나는 스틱을 움직여 세바를 조종하고, 오른쪽에는 A, B, Z 버튼과 세 개의 주머니(U, I, O)가 있습니다. 오른쪽 드래그는 카메라, 두 번 탭은 뒤에서 보기, 위쪽에 돋보기(줌)와 일시정지. 대화 중에는 화면을 탭하면 됩니다. `?touch`를 붙이면 컴퓨터에서도 터치 UI를 볼 수 있습니다.
 
-En local: `node tools/serve.mjs` y abrir http://127.0.0.1:8231/ (o doble clic en `Jugar-Ceba.command`).
+**게임패드**: 브라우저가 인식하는 패드는 무엇이든 됩니다(Xbox, PlayStation, Switch, 일반). 연결하고 버튼을 누르면 화면 표시가 그 패드에 맞게 바뀝니다. 왼쪽 스틱/십자키로 이동과 메뉴, 오른쪽 스틱으로 카메라(누르면 뒤에서 보기, 왼쪽을 누르면 줌), A 액션, X 잎, LT 조준 고정, Y · B · RT 주머니, LB · RB 카메라 회전과 메뉴 페이지, START 일시정지. 닌텐도 패드의 A는 오른쪽 버튼입니다. 타격 시 진동(일시정지 메뉴에서 끌 수 있음).
 
-Hecho con Claude Fable 5.2.
+## 어떻게 만들어졌나
+
+빌드 없는 웹(ES 모듈과 `vendor/`의 three.js). 모든 모델은 128×128 텍스처 시트를 코드로 PICO-8 팔레트에 그려 입힌 로우폴리 메시이고, 빛은 면 단위 플랫, 그림자는 디더링으로 처리합니다. `taller.html?m=ceba`에서 어떤 모델이든 텍스처 시트와 함께 돌려 볼 수 있습니다.
+
+로컬 실행: `node tools/serve.mjs` 후 http://127.0.0.1:8231/ 접속 (또는 `Jugar-Ceba.command` 더블클릭).
+
+원작은 Claude Fable 5.2로 만들어졌습니다.
+
+## 한국어판 메모
+
+- 게임 내 텍스트 전량 한국어 번역 (대사, 아이템, 도감, 지도, 메뉴, 튜토리얼, 오류 메시지 포함).
+- 한글 표시를 위해 **Galmuri 7** 비트맵 폰트의 한글 글리프를 게임의 픽셀 폰트 엔진(`src/kfont.js`)에 내장했습니다. Galmuri는 [quiple/galmuri](https://github.com/quiple/galmuri) (© 2019–2025 이민서)의 글꼴로, SIL Open Font License 1.1에 따라 사용했습니다. 라이선스 전문은 [OFL.galmuri.txt](OFL.galmuri.txt)를 참고하세요.
+- 키 배지 등 3×5 축약 폰트가 쓰이는 자리에는 한글이 들어가지 않아 SPC/SFT/ENT 등 영문 표기를 유지했습니다.
+- 번역: Instinct (비공식). 원작자의 검수를 거치지 않았습니다.
